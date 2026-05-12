@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx kill-port:*)",
+      "Bash(npm run:*)",
+      "Bash(curl -s http://localhost:3000/)",
+      "Bash(curl -s \"http://localhost:3000/src/main.tsx\")",
+      "Bash(curl -s \"http://localhost:3000/src/App.tsx\")",
+      "Bash(curl -s http://localhost:3000/api/health)"
+    ]
+  }
+}

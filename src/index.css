@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-terra-50: #fdf8f6;
+  --color-terra-100: #f2e8e5;
+  --color-terra-200: #eaddd7;
+  --color-terra-300: #dac7be;
+  --color-terra-400: #c7a392;
+  --color-terra-500: #b47f66;
+  --color-terra-600: #a36a52;
+  --color-terra-700: #885644;
+  --color-terra-800: #6d4639;
+  --color-terra-900: #5a3a30;
+
+  --color-neon-green: #39ff14;
+  --color-neon-blue: #00f3ff;
+  --color-neon-pink: #ff00ff;
+
+  --color-paper: #f4f1ea;
+  --color-ink: #1a1a1a;
+
+  --animate-soft-pulse: soft-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes soft-pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.5); opacity: 0.3; }
+    100% { transform: scale(2); opacity: 0; }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .btn-cyber {
+    @apply relative px-6 py-3 font-display font-bold uppercase tracking-wider transition-all duration-200 overflow-hidden;
+    @apply border-2 border-ink bg-white hover:bg-ink hover:text-white;
+    box-shadow: 4px 4px 0px theme('colors.ink');
+  }
+
+  .btn-cyber:active {
+    @apply translate-x-1 translate-y-1;
+    box-shadow: 0px 0px 0px theme('colors.ink');
+  }
+
+  .card-paper {
+    @apply bg-white border-2 border-ink p-6 relative;
+    box-shadow: 8px 8px 0px rgba(0,0,0,0.1);
+  }
+
+  .neon-border {
+    @apply border-neon-green shadow-[0_0_10px_rgba(57,255,20,0.5)];
+  }
+
+  .markdown-body {
+    @apply break-words whitespace-normal overflow-x-hidden;
+  }
+
+  .markdown-body img {
+    @apply max-w-md mx-auto h-auto border-4 border-ink shadow-[4px_4px_0px_rgba(0,0,0,1)] my-8;
+  }
+
+  .markdown-body pre {
+    @apply whitespace-pre-wrap break-words max-w-full overflow-x-hidden;
+  }
+
+  /* Modo Baixa Internet */
+  .low-data-mode * {
+  transition: none !important;
+  animation: none !important;
+}
+  .low-data-mode img {
+    display: none !important;
+  }
+  .low-data-mode .image-placeholder {
+    @apply bg-terra-100 border border-terra-300 flex items-center justify-center text-terra-500 text-xs p-4;
+    display: flex !important;
+  }
+
+/* Accessibility Improvements */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+*:focus-visible {
+  outline: 4px solid theme('colors.neon.blue');
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: theme('colors.ink');
+  color: white;
+  padding: 8px;
+  z-index: 1000;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* New Accessibility Feature Modes */
+.high-contrast-mode {
+  filter: invert(1) hue-rotate(180deg);
+  background-color: #000;
+}
+
+.high-contrast-mode img,
+.high-contrast-mode video {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.large-text-mode {
+  zoom: 1.15;
+}
+
+.dyslexic-font-mode, .dyslexic-font-mode * {
+  font-family: 'Comic Sans MS', Lexend, Arial, sans-serif !important;
+  letter-spacing: 0.05em !important;
+  word-spacing: 0.15em !important;
+}
+}
+
+.image-placeholder {
+  display: none;
+}

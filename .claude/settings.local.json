@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc:*)",
+      "Bash(npx vite:*)",
+      "Bash(npm install:*)",
+      "Bash(node -e \"require\\('helmet'\\); require\\('express-rate-limit'\\); console.log\\('ok'\\)\")"
+    ]
+  }
+}

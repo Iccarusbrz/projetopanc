@@ -1,0 +1,14 @@
+const fs = require('fs');
+let text = fs.readFileSync('./src/constants.ts', 'utf8');
+text = text.replace('https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&q=80&w=800', '/images/panc_jambu.png');
+text = text.replace('https://images.unsplash.com/photo-1595856403217-0985a1a1dbfe?auto=format&fit=crop&q=80&w=800', '/images/panc_cubiu.png');
+text = text.replace('https://images.unsplash.com/photo-1588669527376-2e8c187bc632?auto=format&fit=crop&q=80&w=800', '/images/panc_aria.png');
+text = text.replace('https://images.unsplash.com/photo-1541334057885-3eac7bc0ba04?auto=format&fit=crop&q=80&w=800', '/images/panc_vinagreira.png');
+text = text.replace('https://images.unsplash.com/photo-1580228026197-eecb8a920dfa?auto=format&fit=crop&q=80&w=800', '/images/panc_caruru.png');
+text = text.replace('https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&q=80&w=800', '/images/panc_palma.png');
+text = text.replace('https://images.unsplash.com/photo-1548698246-13a85b9b66aa?auto=format&fit=crop&q=80&w=800', '/images/panc_maxixe.png');
+text = text.replace('https://images.unsplash.com/photo-1563273183-cda3bb6bf63b?auto=format&fit=crop&q=80&w=800', '/images/panc_chuchudevento.png');
+text = text.replace('https://images.unsplash.com/photo-1522079184542-a16223e7fce9?auto=format&fit=crop&q=80&w=800', '/images/panc_portulaca.png');
+text = text.replace('https://images.unsplash.com/photo-1590435948943-7ecfbcf078d4?auto=format&fit=crop&q=80&w=800', '/images/panc_gueroba.png');
+text = text.replace('https://images.unsplash.com/photo-1599557766914-149db6080344?auto=format&fit=crop&q=80&w=800', '/images/panc_majorgomes.png');
+fs.writeFileSync('./src/constants.ts', text);
