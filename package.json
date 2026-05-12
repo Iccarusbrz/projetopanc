@@ -4,7 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "engines": {
-    "node": "18.x"
+    "node": "20.x"
+  },
+  "overrides": {
+    "workbox-build": "^7.3.0",
+    "vite-plugin-pwa": "^0.21.1"
   },
   "scripts": {
     "dev": "tsx server.ts",
