@@ -36,7 +36,6 @@
 @layer base {
   body {
     @apply bg-paper text-ink font-sans antialiased;
-    background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
   }
 
   h1, h2, h3, h4, h5, h6 {

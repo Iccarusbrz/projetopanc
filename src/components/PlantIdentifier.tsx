@@ -291,11 +291,11 @@ const ContextFormStep = ({ onSubmit }: { onSubmit: (ctx: ContextForm) => void })
       <button
         disabled={!isComplete}
         onClick={() => isComplete && onSubmit(form)}
-        className={`w-full btn-cyber py-4 flex items-center justify-center gap-3 text-sm transition-all ${!isComplete ? 'opacity-30 cursor-not-allowed' : ''}`}
+        className={`w-full btn-cyber py-4 flex items-center justify-center gap-3 text-sm transition-all ${!isComplete ? 'bg-gray-200 border-gray-400 text-gray-500 cursor-not-allowed' : 'bg-neon-green text-ink hover:bg-ink hover:text-neon-green'}`}
       >
         <Camera size={16} />
-        Continuar para a Foto
-        <ChevronRight size={16} />
+        {isComplete ? 'Continuar para a Foto' : 'Preencha todos os campos para continuar'}
+        {isComplete && <ChevronRight size={16} />}
       </button>
     </motion.div>
   );

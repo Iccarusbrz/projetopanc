@@ -1104,7 +1104,10 @@ const AprenderPage = ({ perfil, setPerfil }: any) => {
                     <div className={`w-12 h-12 ${isUnlocked ? modulo.cor : 'bg-gray-400'} border-2 border-ink flex items-center justify-center flex-shrink-0 shadow-[4px_4px_0px_rgba(0,0,0,1)]`}>
                       {isUnlocked ? <Unlock size={20} className="text-ink" /> : <Lock size={20} className="text-ink" />}
                     </div>
-                    <span className={`text-[10px] font-black uppercase border border-ink px-2 py-1 ${isUnlocked ? 'bg-neon-green' : 'bg-transparent text-gray-500'}`}>Nível {index + 1}</span>
+                    <div className="flex gap-2">
+                      <span className={`text-[10px] font-black uppercase border border-ink px-2 py-1 ${isUnlocked ? 'bg-neon-green' : 'bg-transparent text-gray-500'}`}>Nível {index + 1}</span>
+                      {index === 0 && isUnlocked && <span className="text-[10px] font-black uppercase border border-ink text-ink bg-yellow-400 px-2 py-1 animate-pulse">Começar</span>}
+                    </div>
                   </div>
                   <h3 className="text-xl font-black uppercase mb-2">{modulo.titulo}</h3>
                   <p className="text-sm text-terra-700 font-bold hidden xl:block">{modulo.descricao}</p>
@@ -1136,7 +1139,10 @@ const AprenderPage = ({ perfil, setPerfil }: any) => {
                    {isUnlocked ? <Unlock size={24} className="text-ink" /> : <Lock size={24} className="text-ink" />}
                 </div>
                 <div>
-                  <span className={`text-[10px] font-black uppercase mb-1 inline-block ${isUnlocked ? 'text-neon-green bg-ink px-2 py-0.5' : 'text-gray-500'}`}>Módulo {index + 1}</span>
+                  <div className="flex gap-2 mb-1">
+                    <span className={`text-[10px] font-black uppercase inline-block ${isUnlocked ? 'text-neon-green bg-ink px-2 py-0.5' : 'text-gray-500'}`}>Módulo {index + 1}</span>
+                    {index === 0 && isUnlocked && <span className="text-[10px] font-black uppercase text-ink bg-neon-green px-2 py-0.5 animate-pulse">Começar</span>}
+                  </div>
                   <h3 className="text-lg font-black uppercase leading-tight">{modulo.titulo}</h3>
                 </div>
               </div>
@@ -2027,21 +2033,20 @@ const Footer = ({ setActiveTab }: any) => (
       <div>
         <h4 className="font-display font-bold mb-6 uppercase tracking-widest text-terra-500">Contato</h4>
         <ul className="space-y-3 text-terra-300">
-          <li className="flex items-center gap-2"><MessageSquare size={16} /> (15) 99999-9999</li>
-          <li className="flex items-center gap-2"><Globe size={16} /> contato@bairrosvivos.org</li>
+          <li className="flex items-center gap-2"><Globe size={16} /> sorocaba.sp.gov.br</li>
+          <li className="flex items-center gap-2"><MessageSquare size={16} /> Redes Sociais</li>
           <li className="mt-6">
             <span className="text-[10px] uppercase font-bold text-terra-500 block mb-2">Canal de Ética</span>
-            <button className="text-xs underline hover:text-white">Relatar uma ocorrência</button>
+            <button className="text-xs underline hover:text-white">Ouvidoria</button>
           </li>
         </ul>
       </div>
     </div>
     <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-terra-500">
-      <p>© 2026 Projeto PANC. Feito com ❤️ no mutirão.</p>
+      <p>© 2026 Projeto PANC Sorocaba. Feito com ❤️ no mutirão.</p>
       <div className="flex gap-6">
-        <button onClick={() => { setActiveTab('privacidade'); window.scrollTo(0,0); }} className="hover:underline">Privacidade & LGPD</button>
-        <button onClick={() => { setActiveTab('termos'); window.scrollTo(0,0); }} className="hover:underline">Termos de Uso</button>
-        <button onClick={() => { setActiveTab('acessibilidade'); window.scrollTo(0,0); }} className="hover:underline">Acessibilidade</button>
+        <button onClick={() => alert('Política de Privacidade e LGPD será publicada na versão final do Diário Oficial.')} className="hover:underline">Privacidade & LGPD</button>
+        <button onClick={() => alert('Termos de Uso em elaboração.')} className="hover:underline">Termos de Uso</button>
       </div>
     </div>
   </footer>

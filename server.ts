@@ -159,6 +159,7 @@ async function startServer() {
             fontSrc:        ["'self'", 'fonts.gstatic.com'],
             mediaSrc:       ["'self'", 'blob:'],
             workerSrc:      ["'self'", 'blob:'],
+            manifestSrc:    ["'self'"],
             frameAncestors: ["'none'"],
             baseUri:        ["'none'"],
             formAction:     ["'self'"],
