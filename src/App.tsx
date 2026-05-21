@@ -924,10 +924,12 @@ const AprenderPage = ({ perfil, setPerfil }: any) => {
             </div>
             
             {/* VERSO */}
-            <div className="absolute w-full h-full [backface-visibility:hidden] bg-neon-green [transform:rotateY(180deg)] p-8 flex flex-col items-center justify-center text-center">
-              <h4 className="text-3xl font-black uppercase mb-4 text-ink">{card.versoTitulo}</h4>
-              <p className="text-lg font-bold text-terra-800 border-t-2 border-ink pt-4">{card.versoDescricao}</p>
-              <div className="absolute bottom-0 w-full bg-ink text-neon-green left-0 p-3 text-center flex items-center justify-center gap-2 font-black uppercase tracking-widest text-sm">
+            <div className="absolute w-full h-full [backface-visibility:hidden] bg-neon-green [transform:rotateY(180deg)] flex flex-col overflow-hidden">
+              <div className="flex-grow overflow-y-auto p-6 pb-16 flex flex-col items-center justify-start text-center scrollbar-hide">
+                <h4 className="text-xl md:text-2xl font-black uppercase mb-3 text-ink leading-tight">{card.versoTitulo}</h4>
+                <p className="text-sm md:text-base font-bold text-terra-800 border-t-2 border-ink pt-3">{card.versoDescricao}</p>
+              </div>
+              <div className="absolute bottom-0 w-full bg-ink text-neon-green left-0 p-3 text-center flex items-center justify-center gap-2 font-black uppercase tracking-widest text-sm border-t-4 border-ink">
                 <RotateCcw size={16} /> Toque para ver a foto
               </div>
             </div>
