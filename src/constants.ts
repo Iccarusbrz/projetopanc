@@ -177,7 +177,7 @@ Para destruir os cristais e comer em paz, usamos o método do **Branqueamento**:
     `
  ,
   empreendedorismo: {
-    videoUrl: 'https://www.youtube-nocookie.com/embed/AJOQo4KQTsw', // Placeholder
+    videoUrl: 'https://www.youtube-nocookie.com/embed/59ibU6f1Bl0', // Video sobre PANCs e Empreendedorismo
     texto: `
 ### Mato é Dinheiro: Fazendo a Horta Pagar as Contas
 
