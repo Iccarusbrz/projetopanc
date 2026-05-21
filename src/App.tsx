@@ -913,10 +913,10 @@ const AprenderPage = ({ perfil, setPerfil }: any) => {
           className="w-full max-w-sm h-96 relative perspective-1000 cursor-pointer group"
           onClick={() => setIsFlipped(!isFlipped)}
         >
-          <div className={`w-full h-full transition-transform duration-700 transform-style-3d border-4 border-ink shadow-[8px_8px_0px_rgba(0,0,0,1)] ${isFlipped ? 'rotate-y-180' : ''}`}>
+          <div className={`w-full h-full transition-transform duration-700 [transform-style:preserve-3d] border-4 border-ink shadow-[8px_8px_0px_rgba(0,0,0,1)] ${isFlipped ? '[transform:rotateY(180deg)]' : ''}`}>
             
             {/* FRENTE */}
-            <div className="absolute w-full h-full backface-hidden bg-white">
+            <div className="absolute w-full h-full [backface-visibility:hidden] bg-white">
               <img src={card.frenteUrl} alt="Planta misteriosa" className="w-full h-full object-cover" />
               <div className="absolute bottom-0 w-full bg-ink text-white p-3 text-center flex items-center justify-center gap-2 font-black uppercase tracking-widest text-sm">
                 <RotateCcw size={16} /> Toque para virar
@@ -924,7 +924,7 @@ const AprenderPage = ({ perfil, setPerfil }: any) => {
             </div>
             
             {/* VERSO */}
-            <div className="absolute w-full h-full backface-hidden bg-neon-green rotate-y-180 p-8 flex flex-col items-center justify-center text-center">
+            <div className="absolute w-full h-full [backface-visibility:hidden] bg-neon-green [transform:rotateY(180deg)] p-8 flex flex-col items-center justify-center text-center">
               <h4 className="text-3xl font-black uppercase mb-4 text-ink">{card.versoTitulo}</h4>
               <p className="text-lg font-bold text-terra-800 border-t-2 border-ink pt-4">{card.versoDescricao}</p>
               <div className="absolute bottom-0 w-full bg-ink text-neon-green left-0 p-3 text-center flex items-center justify-center gap-2 font-black uppercase tracking-widest text-sm">

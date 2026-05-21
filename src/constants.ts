@@ -59,7 +59,7 @@ export const CONTEUDO_MODULOS: Record<string, any> = {
 
 A identificação botânica é o **primeiro e mais importante passo**. A natureza está cheia de comida maravilhosa de graça crescendo nas calçadas, mas também há plantas venenosas. Quem não conhece, confunde alface com mato!
 
-![Identificação Botânica Visual](https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&q=80&w=800)
+![Identificação Botânica Visual](/images/identificacao-botanica.png)
 
 Para não errar, nós usamos os **"Sentidos do Caçador de PANCs"**:
 
