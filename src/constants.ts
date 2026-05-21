@@ -90,7 +90,7 @@ Acha que encontrou uma PANC, mas não tem 100% de certeza? Tire uma foto com o c
 
 O maior erro de quem começa a plantar é achar que a planta come água e sol. **A planta come a Terra!** Se a terra for fraca, a planta nasce fraca e pega bicho.
 
-![Solo rico e minhocas](/images/cultivo_solo.png)
+![Solo rico e minhocas](/images/cultivo_solo_v2.png)
 
 #### 1. A Terra é Viva (Não jogue veneno!)
 Esqueça adubos químicos comprados em loja. Para ter PANCs fortes, precisamos "dar comida" pros bichinhos da terra (minhocas e bactérias boas). 
@@ -106,7 +106,7 @@ A terra **NUNCA DEVE FICAR NUA** (sem nada por cima, tomando sol direto).
 * Pegue folhas secas das árvores na rua, grama cortada ou palha, e cubra toda a terra em volta da sua plantinha. 
 * *Por que?* Isso funciona como um "cobertor" no frio e um "guarda-sol" no calor. A terra embaixo dessa palha fica sempre geladinha e úmida, e você precisa regar muito menos!
 
-![Cobertura Morta no Solo](/images/cultivo_solo.png)
+![Cobertura Morta no Solo](/images/cultivo_solo_v2.png)
 
 > [!IMPORTANT]
 > **E OS BICHINHOS?** (Pragas)
@@ -122,7 +122,7 @@ Muitas PANCs eram a comida dos nossos avós quando não havia dinheiro para ir a
 
 A Ora-pro-nóbis, por exemplo, tem tanta proteína que ganhou o apelido de *"Carne dos Pobres"*. 
 
-![Prato colorido com plantas PANCs](/images/gastronomia_prato.png)
+![Prato colorido com plantas PANCs](/images/gastronomia_prato_v2.png)
 
 Mas para comer bem, é preciso saber preparar. Veja as dicas de mestre:
 
@@ -149,7 +149,7 @@ Tem PANCs que **NUNCA PODEM SER COMIDAS CRUAS**. A Taioba, por exemplo, tem uns 
 
 A cidade não é uma floresta intocada. O maior risco das PANCs urbanas não é a planta em si, mas **onde ela cresce e como é preparada**.
 
-![Sinal de Atenção na Natureza](/images/seguranca_alerta.png)
+![Sinal de Atenção na Natureza](/images/seguranca_alerta_v2.png)
 
 #### 1. O Perigo Invisível das Calçadas
 Nunca coma plantas colhidas em calçadas movimentadas, avenidas largas ou terrenos baldios vazados.
@@ -183,7 +183,7 @@ Para destruir os cristais e comer em paz, usamos o método do **Branqueamento**:
 
 A agroecologia também deve gerar renda local! Em vez de só comer, você pode montar um pequeno negócio de impacto onde até o mato do quintal se transforma em valor.
 
-![Feira PANC](/images/empreendedorismo_feira.png)
+![Feira PANC](/images/empreendedorismo_feira_v2.png)
 
 #### 1. A Fábrica de Mudas de Ora-pro-nóbis
 Pense nisso: um galhinho vira uma muda em 15 dias. Se você cortar 50 galhos do seu canteiro, os espetar em copinhos de plástico reciclados com terra adubada, mês que vem terá 50 mudas lindas.
@@ -207,7 +207,7 @@ Você também pode agregar muito valor através de produtos processados que as p
 
 Em vez de correr à farmácia na primeira dor de barriga ou arranhão, repense: seu vaso tem a cura! A única regra é usar corretamente as concentrações e os métodos (chá, xarope, ou emplastro).
 
-![Preparo de remédios](/images/farmacia_remedios.png)
+![Preparo de remédios](/images/farmacia_remedios_v2.png)
 
 #### 1. A Diferença: Planta Fresca vs Planta Seca
 Um erro clássico: a planta verde direto do pé tem MUITA ÁGUA. Para fazer um chá potente com planta verde, você precisa do **triplo** da quantidade em relacão à planta seca industrializada.
@@ -383,31 +383,31 @@ export const FLASHCARDS_IDENTIFICACAO = [
 export const FLASHCARDS_CULTIVO = [
   {
     id: 'fc1',
-    frenteUrl: '/images/cultivo_plantio.png',
+    frenteUrl: '/images/cultivo_plantio_v2.png',
     versoTitulo: 'Estaquia — Multiplicação de Graça',
     versoDescricao: 'Técnica: corte galhos saudáveis de 20-30cm, retire as folhas da metade inferior, mergulhe 2min em água oxigenada diluída (opcional, evita fungo) e fincque 2/3 na terra úmida e afofada. Em 10-20 dias aparecem raízes brancas. Funciona para: Ora-pro-nóbis, Capeba, Trapoeraba, Bertalha. Custo: R$0. Pode gerar dezenas de mudas de um único galho para vender ou doar!'
   },
   {
     id: 'fc2',
-    frenteUrl: '/images/cultivo_solo.png',
+    frenteUrl: '/images/cultivo_solo_v2.png',
     versoTitulo: 'Cobertura Morta — O Cobertor da Terra',
     versoDescricao: 'O que é: camada de 5-10cm de folhas secas, palha, papelão ou bagaço de cana sobre o solo da horta. Por que usar: reduz evaporação em até 70%, elimina ervas daninhas por bloqueio de luz, regula a temperatura do solo, e vira adubo rico ao se decompor (minhocas adoram!). Use qualquer material orgânico seco disponível — nem precisa comprar. Renovar a cada 2-3 meses.'
   },
   {
     id: 'fc3',
-    frenteUrl: '/images/cultivo_solo.png',
+    frenteUrl: '/images/cultivo_solo_v2.png',
     versoTitulo: 'Compostagem — O Adubo Vivo',
     versoDescricao: 'Como fazer: alternce camadas de material "verde" (restos de comida, borra de café, cascas) com material "marrom" (folhas secas, papelão). Mantenha úmido e revolva a cada semana. Em 60-90 dias vira húmus escuro e rico — o melhor adubo do mundo. Proibido: carne, gordura, fezes de animal doméstico, cítricos em excesso. 1 balde de composto enriquece 4 vasos de 20L. É o ciclo fechado da agroecologia!'
   },
   {
     id: 'fc4',
-    frenteUrl: '/images/cultivo_plantio.png',
+    frenteUrl: '/images/cultivo_plantio_v2.png',
     versoTitulo: 'Plantio Associado — A Turma da Horta',
     versoDescricao: 'Estratégia: combinar plantas que se beneficiam mutuamente. Exemplos clássicos: Capuchinha + Tomate (a capuchinha atrai pulgões para si, protegendo o tomate); Alecrim + qualquer folhosa (o aroma repele insetos); Beldroega + Feijão (cobertura viva que mantém umidade). Evite: plantar duas "competidoras pesadas" lado a lado (ex: duas PANCs que disputam o mesmo nutriente). A diversidade é a força da horta!'
   },
   {
     id: 'fc5',
-    frenteUrl: '/images/cultivo_solo.png',
+    frenteUrl: '/images/cultivo_solo_v2.png',
     versoTitulo: 'Regas Inteligentes',
     versoDescricao: 'O maior erro é regar as folhas. Plantas como o Peixinho-da-horta apodrecem se suas folhas ficarem molhadas! Sempre mire no solo, perto da raiz. Melhor horário: início da manhã ou fim de tarde, quando o sol está fraco (evita evaporação e choque térmico). PANCs nativas, por serem rústicas, precisam de muito menos água que as verduras de mercado.'
   }
@@ -428,13 +428,13 @@ export const FLASHCARDS_GASTRONOMIA = [
   },
   {
     id: 'fg3',
-    frenteUrl: '/images/gastronomia_prato.png',
+    frenteUrl: '/images/gastronomia_prato_v2.png',
     versoTitulo: 'Substituições Diretas na Cozinha',
     versoDescricao: 'Guia rápido de substituição: Espinafre → Bertalha (no verão) ou Ora-pro-nóbis (o ano todo). Limão → Azedinha (mesma acidez, mais suave). Rúcula → Serralha ou Almeirão-roxo (amargor parecido). Alcaparra → Sementes verdes de Capuchinha em conserva de vinagre. Agrião → Trapoeraba (textura crocante similar). Flores decorativas comestíveis → Capuchinha, Begônia, Beijinho. Use como a base: refogar com alho+azeite 2 minutos em fogo alto funciona para 80% das PANCs folhosas.'
   },
   {
     id: 'fg4',
-    frenteUrl: '/images/gastronomia_prato.png',
+    frenteUrl: '/images/gastronomia_prato_v2.png',
     versoTitulo: 'Flores Comestíveis — Arte e Sabor',
     versoDescricao: 'PANCs florais e seus sabores: Capuchinha (laranja/vermelha) = picante, sabor de rabanete. Begônia = ácido, substitui limão em saladas. Beijinho = neutro/suave, ideal para decoração de sobremesas. Lírio-amarelo (botão fechado) = levemente proteico, frite ou refogue. Como cristalizar: pincele com clara levemente batida → polvilhe açúcar fino → seque em papel por 24h. Validade: 2 semanas em pote fechado. Sempre colha flores de manhã, recém-abertas.'
   }
@@ -455,13 +455,13 @@ export const FLASHCARDS_SEGURANCA = [
   },
   {
     id: 'fs3',
-    frenteUrl: '/images/seguranca_alerta.png',
+    frenteUrl: '/images/seguranca_alerta_v2.png',
     versoTitulo: 'Teste do Pulso — Seu Escudo contra Alergias',
     versoDescricao: 'Protocolo completo para PANC nova: 1) Esfregue pedaço pequeno cru no pulso interno; 2) Aguarde 15 minutos (vermelhidão = alergia, pare); 3) Se ok, mastigue e cuspa um pedacinho minúsculo; 4) Aguarde 30 min; 5) Se nenhuma reação, coma pequena quantidade na refeição; 6) Aguarde 24h antes de comer em quantidade normal. Grupos de atenção especial: gestantes, crianças pequenas, pessoas com doenças renais (oxalatos) e quem usa anticoagulantes (interação com vitamina K de folhosas).'
   },
   {
     id: 'fs4',
-    frenteUrl: '/images/seguranca_alerta.png',
+    frenteUrl: '/images/seguranca_alerta_v2.png',
     versoTitulo: 'Metais Pesados — Absorção Silenciosa',
     versoDescricao: 'Como funciona: raízes e folhas absorvem chumbo, cádmio e arsênico do solo contaminado — invisíveis e inodoros. Acumulam-se no corpo ao longo do tempo causando danos neurológicos e renais. Zonas de risco: raio de 50m de avenidas com tráfego intenso, antigas áreas industriais, terrenos com histórico de pintura ou descarte de baterias. Solução: lave em água corrente abundante, descarte as primeiras lavagens, prefira sempre locais com solo sabidamente limpo. Raízes absorvem mais que folhas.'
   }
@@ -2188,25 +2188,25 @@ export const QUIZ_FARMACIA = [
 export const FLASHCARDS_EMPREENDEDORISMO = [
   {
     id: 'fce1',
-    frenteUrl: '/images/empreendedorismo_feira.png',
+    frenteUrl: '/images/empreendedorismo_feira_v2.png',
     versoTitulo: 'Mudas em Copinhos — Negócio de R$0',
     versoDescricao: 'Modelo: colete galhos de Ora-pro-nóbis, Capuchinha ou Trapoeraba (custo zero), prepare estacas de 20cm, plante em copinhos de iogurte reciclados com terra + composto. Em 3 semanas: muda enraizada pronta para vender. Preço sugerido: R$3-5 a unidade, R$10 o combo de 3 com receita impressa de brinde. Com 20 copinhos, a renda é de R$60-100. Canal de venda: WhatsApp do bairro, grupos de mães, feirinha de rua. Investimento inicial: R$0.'
   },
   {
     id: 'fce2',
-    frenteUrl: '/images/empreendedorismo_feira.png',
+    frenteUrl: '/images/empreendedorismo_feira_v2.png',
     versoTitulo: 'Pão Verde — Produto Estrela da Feira',
     versoDescricao: 'Receita base: bata no liquidificador 10 folhas de Ora-pro-nóbis ou Serralha com a água da receita do pão (não ferva — use crua para cor verde intensa). Use na massa normalmente. Resultado: pão verde-esmeralda com 30% mais proteína. Apelo de venda: é diferente, é saudável, é local, é instagramável. Embalagem: papel kraft + etiqueta com nome da PANC. Preço sugerido: R$15-25 por pão de 400g. Margem: ~60% sobre custo de ingredientes.'
   },
   {
     id: 'fce3',
-    frenteUrl: '/images/empreendedorismo_feira.png',
+    frenteUrl: '/images/empreendedorismo_feira_v2.png',
     versoTitulo: 'Geleia PANC — Produto de Maior Valor Agregado',
     versoDescricao: 'Receita base de geleia: 500g de pétalas de Capuchinha ou frutas de Pixirica + 350g de açúcar + suco de 1 limão. Cozinhe em fogo médio até engrossar (ponto de geleia). Envase em pote esterilizado quente. Validade: 12 meses. Custo estimado por pote de 200g: R$3-5. Preço de venda: R$18-25. Margem bruta: ~80%. Rótulo artesanal conta a história da planta — isso é o que justifica o preço premium. Pode vender online com entrega no bairro.'
   },
   {
     id: 'fce4',
-    frenteUrl: '/images/empreendedorismo_feira.png',
+    frenteUrl: '/images/empreendedorismo_feira_v2.png',
     versoTitulo: 'Oficina como Estratégia de Marketing',
     versoDescricao: 'Modelo: ofereça oficina gratuita de 2h no quintal ou praça (tema: culinária PANC ou como plantar). Limite: 10-15 pessoas. No final: mostre e venda seus produtos (mudas, geleias, pão). Resultado esperado: 70% dos participantes compram algo. Custo: praticamente zero (ingredientes de demonstração + sua hora). Benefício além da venda: cria reputação local de especialista, gera indicações boca a boca, forma uma rede de clientes fiéis que se tornam parceiros.'
   }
@@ -2221,7 +2221,7 @@ export const FLASHCARDS_FARMACIA = [
   },
   {
     id: 'fcf2',
-    frenteUrl: '/images/farmacia_remedios.png',
+    frenteUrl: '/images/farmacia_remedios_v2.png',
     versoTitulo: 'Beldroega — Emplastro Anti-inflamatório',
     versoDescricao: 'Uso externo: para queimaduras leves, picadas de inseto e irritações de pele. Como fazer: lave bem folhas frescas de Beldroega, amasse no pilão ou com garfo até soltar a mucilagem (líquido viscoso). Aplique a pasta diretamente sobre a área afetada. Cubra com gaze. Troque a cada 2h. A mucilagem cria barreira protetora, refresca e reduz inflamação. Atenção: uso EXTERNO apenas — não substitui tratamento médico em queimaduras graves ou feridas infectadas.'
   },
@@ -2233,7 +2233,7 @@ export const FLASHCARDS_FARMACIA = [
   },
   {
     id: 'fcf4',
-    frenteUrl: '/images/farmacia_remedios.png',
+    frenteUrl: '/images/farmacia_remedios_v2.png',
     versoTitulo: 'Chás Medicinais — Preparo Correto',
     versoDescricao: 'Infusão (folhas e flores): aqueça água até quase ferver (80-90°C), despeje sobre as ervas, tampe e aguarde 5-10 min. Decocção (raízes e cascas duras): coloque na água fria e ferva junto por 10-15 min. Ervas frescas: use 3x mais volume que a receita com erva seca (ex: 1 colher de erva seca = 3 colheres de erva fresca). Sempre macere (amasse) antes. Validade do chá preparado: 24h em geladeira. Dose padrão para adultos: 1 xícara (200ml) 2-3x ao dia.'
   }
