@@ -8,6 +8,7 @@ import { GeradorEtiquetas } from './components/GeradorEtiquetas';
 import { InventarioSementes } from './components/InventarioSementes';
 import { HolographicStamp } from './components/HolographicStamp';
 import { PlantIdentifier } from './components/PlantIdentifier';
+import { FarmaciaPage } from './components/FarmaciaPage';
 import { 
   Map as MapIcon, 
   BookOpen, 
@@ -55,9 +56,9 @@ import {
   Trophy,
   Zap,
   Bug,
-  Lock,
   Unlock,
   RotateCcw,
+  Cross,
   Copy,
   Crosshair,
   HeartPulse,
@@ -459,6 +460,7 @@ const Navbar = ({ lowData, setLowData, activeTab, setActiveTab, onPassaporteClic
 
           <div className="hidden md:flex items-center space-x-1 lg:space-x-4">
             <button onClick={() => setActiveTab('aprender')} className={`px-3 py-2 font-medium text-sm lg:text-base ${activeTab === 'aprender' ? 'text-neon-green bg-ink' : 'hover:text-terra-600'}`}>Aprender</button>
+            <button onClick={() => setActiveTab('farmacia')} className={`px-3 py-2 font-medium text-sm lg:text-base flex items-center gap-1 ${activeTab === 'farmacia' ? 'text-neon-green bg-ink' : 'hover:text-terra-600'}`}><Cross size={14} className="hidden lg:block" /> Farmácia</button>
             <button onClick={() => setActiveTab('plantar')} className={`px-3 py-2 font-medium text-sm lg:text-base ${activeTab === 'plantar' ? 'text-neon-green bg-ink' : 'hover:text-terra-600'}`}>Plantar</button>
             <button onClick={() => setActiveTab('seguranca')} className={`px-3 py-2 font-medium text-sm lg:text-base ${activeTab === 'seguranca' ? 'text-neon-green bg-ink' : 'hover:text-terra-600'}`}>Segurança</button>
             <button onClick={() => setActiveTab('biblioteca')} className={`px-3 py-2 font-medium text-sm lg:text-base ${activeTab === 'biblioteca' ? 'text-neon-green bg-ink' : 'hover:text-terra-600'}`}>Receitas</button>
@@ -503,6 +505,7 @@ const Navbar = ({ lowData, setLowData, activeTab, setActiveTab, onPassaporteClic
             <div className="px-4 pt-2 pb-6 space-y-2">
               <button onClick={() => { setActiveTab('home'); setIsOpen(false); }} className="block w-full text-left px-4 py-3 font-bold border-b border-terra-200">Home</button>
               <button onClick={() => { setActiveTab('aprender'); setIsOpen(false); }} className="block w-full text-left px-4 py-3 font-bold border-b border-terra-200">Aprender (Trilhas)</button>
+              <button onClick={() => { setActiveTab('farmacia'); setIsOpen(false); }} className="block w-full text-left px-4 py-3 font-bold border-b border-terra-200 flex items-center gap-2"><Cross size={14} /> Farmácia</button>
               <button onClick={() => { setActiveTab('plantar'); setIsOpen(false); }} className="block w-full text-left px-4 py-3 font-bold border-b border-terra-200">Plantar</button>
               <button onClick={() => { setActiveTab('seguranca'); setIsOpen(false); }} className="block w-full text-left px-4 py-3 font-bold border-b border-terra-200">Segurança & S.O.S</button>
               <button onClick={() => { setActiveTab('biblioteca'); setIsOpen(false); }} className="block w-full text-left px-4 py-3 font-bold border-b border-terra-200">Receitas</button>
@@ -3406,6 +3409,7 @@ export default function App() {
           >
             {activeTab === 'home' && <TabuleiroHome setActiveTab={setActiveTab} onReceitaClick={handleReceitaClick} onPancSelect={setSelectedPancId} />}
             {activeTab === 'aprender' && <AprenderPage perfil={perfil} setPerfil={setPerfil} />}
+            {activeTab === 'farmacia' && <FarmaciaPage />}
             {activeTab === 'plantar' && <PlantarPage perfil={perfil} setPerfil={setPerfil} discoverPanc={discoverPancById} />}
             {activeTab === 'biblioteca' && <BibliotecaPage discoverPanc={discoverPancById} trackDownload={trackRecipeDownload} targetPancFilter={targetPancFilter} setTargetPancFilter={setTargetPancFilter} />}
             {activeTab === 'seguranca' && <SegurancaPage />}
