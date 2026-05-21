@@ -56,6 +56,7 @@ import {
   Trophy,
   Zap,
   Bug,
+  Lock,
   Unlock,
   RotateCcw,
   Cross,
@@ -1978,7 +1979,7 @@ const AcessibilidadePage = () => (
     </div>
 );
 
-const Footer = ({ setActiveTab }: any) => (
+const Footer = ({ setActiveTab, setIsResourcesOpen }: any) => (
   <footer className="bg-ink text-white py-16 px-4 border-t-4 border-neon-green">
     <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
       <div className="md:col-span-2">
@@ -3421,7 +3422,7 @@ export default function App() {
         </AnimatePresence>
       </main>
 
-      <Footer setActiveTab={setActiveTab} />
+      <Footer setActiveTab={setActiveTab} setIsResourcesOpen={setIsResourcesOpen} />
       
       <AnimatePresence>
         {selectedPancId && PANCS_CATALOGO.find(p => p.id === selectedPancId) && (

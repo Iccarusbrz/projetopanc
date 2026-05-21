@@ -82,7 +82,7 @@ export const FarmaciaPage = () => {
                   <div>
                     <h3 className="font-black uppercase text-sm mb-1">{panc.nome}</h3>
                     <p className="text-[10px] text-terra-600 mb-2 leading-tight">
-                      <strong>Nome Científico:</strong> <em className="italic">{panc.nomeCientifico}</em>
+                      <strong>Nome Científico:</strong> <em className="italic">{panc.cientifico}</em>
                     </p>
                     <p className="text-xs text-ink">
                       {panc.nome === 'Ora-pro-nóbis' && "Rica em proteínas, ferro e mucilagem. Atua na recuperação nutricional e tem propriedades cicatrizantes e anti-inflamatórias (uso tópico e interno)."}

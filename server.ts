@@ -135,7 +135,7 @@ function validateIdentifyBody(body: unknown): body is IdentifyBody {
 
 async function startServer() {
   const app = express();
-  const PORT = process.env.PORT || 3000;
+  const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
   const isProd = process.env.NODE_ENV === 'production';
 
   // ── 1. Trust proxy (needed for accurate IP behind Nginx/Cloudflare) ──
