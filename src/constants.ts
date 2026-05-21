@@ -53,7 +53,7 @@ export const MODULOS_PANC = [
 
 export const CONTEUDO_MODULOS: Record<string, any> = {
   identificacao: {
-    videoUrl: 'https://www.youtube-nocookie.com/embed/oTQQvHVHelM', // Guia de Identificação PANC
+    videoUrl: 'https://www.youtube.com/embed/HIML2MO4u_s', // Guia de Identificação PANC
     texto: `
 ### Guia Completo: Como Reconhecer PANCs Sem Risco
 
@@ -84,7 +84,7 @@ Acha que encontrou uma PANC, mas não tem 100% de certeza? Tire uma foto com o c
     `
   },
   cultivo: {
-    videoUrl: 'https://www.youtube-nocookie.com/embed/-uR4aUjLjAw', // Plantio e Manejo PANC
+    videoUrl: 'https://www.youtube.com/embed/-uR4aUjLjAw', // Plantio e Manejo PANC
     texto: `
 ### Mãos na Terra: O Segredo de um Quintal Produtivo
 
@@ -114,7 +114,7 @@ A terra **NUNCA DEVE FICAR NUA** (sem nada por cima, tomando sol direto).
     `
   },
   gastronomia: {
-    videoUrl: 'https://www.youtube-nocookie.com/embed/AJOQo4KQTsw', // Culinária e Gastronomia PANC
+    videoUrl: 'https://www.youtube.com/embed/AJOQo4KQTsw', // Culinária e Gastronomia PANC
     texto: `
 ### Feijão com Arroz Rico: PANCs na Cozinha
 
@@ -143,7 +143,7 @@ Tem PANCs que **NUNCA PODEM SER COMIDAS CRUAS**. A Taioba, por exemplo, tem uns 
     `
   },
   seguranca: {
-    videoUrl: 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ', // Placeholder
+    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ', // Placeholder
     texto: `
 ### Alerta Vermelho: Nem todo mato é comida!
 
@@ -177,7 +177,7 @@ Para destruir os cristais e comer em paz, usamos o método do **Branqueamento**:
     `
  ,
   empreendedorismo: {
-    videoUrl: 'https://www.youtube-nocookie.com/embed/AJOQo4KQTsw', // Placeholder
+    videoUrl: 'https://www.youtube.com/embed/AJOQo4KQTsw', // Placeholder
     texto: `
 ### Mato é Dinheiro: Fazendo a Horta Pagar as Contas
 
@@ -201,7 +201,7 @@ Você também pode agregar muito valor através de produtos processados que as p
 > Crie um grupo de WhatsApp com sua rua. Ao invés de vender longe, troque mensagens avisando "Forneada de Pão de Ora-pro-nóbis saindo quente às 16h!". A demanda local sempre engole a produção. `
   },
   farmacia: {
-    videoUrl: 'https://www.youtube-nocookie.com/embed/-uR4aUjLjAw', // Placeholder
+    videoUrl: 'https://www.youtube.com/embed/-uR4aUjLjAw', // Placeholder
     texto: `
 ### A Boticária Urbana: O Ouro Medicinal das Plantas
 
