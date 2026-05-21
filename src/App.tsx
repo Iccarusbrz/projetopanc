@@ -1041,6 +1041,7 @@ const AprenderPage = ({ perfil, setPerfil }: any) => {
                     title="YouTube video player" 
                     style={{ border: 0 }}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    referrerPolicy="strict-origin-when-cross-origin"
                     allowFullScreen
                     loading="lazy"
                   ></iframe>
