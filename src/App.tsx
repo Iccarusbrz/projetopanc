@@ -3195,38 +3195,6 @@ const PassaporteModal = ({ isOpen, onClose, perfil, setPerfil }: any) => {
   );
 };
 
-// ─── Custom Leaf Cursor ───────────────────────────────────────────────────────
-
-const LeafCursor = () => {
-  const [pos, setPos] = React.useState({ x: -100, y: -100 });
-  const [hovering, setHovering] = React.useState(false);
-
-  React.useEffect(() => {
-    const move = (e: MouseEvent) => setPos({ x: e.clientX, y: e.clientY });
-    const enter = (e: MouseEvent) => {
-      const t = e.target as HTMLElement;
-      setHovering(!!(t.closest('button') || t.closest('a') || t.closest('[role="button"]')));
-    };
-    window.addEventListener('mousemove', move);
-    window.addEventListener('mouseover', enter);
-    return () => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseover', enter); };
-  }, []);
-
-  return (
-    <motion.div
-      className="fixed pointer-events-none z-[9999] select-none"
-      animate={{ x: pos.x - 12, y: pos.y - 12, scale: hovering ? 1.5 : 1, rotate: hovering ? 20 : 0 }}
-      transition={{ type: 'spring', stiffness: 500, damping: 30, mass: 0.5 }}
-      style={{ top: 0, left: 0 }}
-    >
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <path d="M12 2C7 2 3 7 3 12c0 4 2.5 7.5 6 9l1-5c-2-1-3-3-3-5 0-3 2-5 5-5s5 2 5 5c0 2-1 4-3 5l1 5c3.5-1.5 6-5 6-9 0-5-4-10-9-10z" fill={hovering ? '#39ff14' : '#4e7c4e'} opacity={hovering ? 1 : 0.85} />
-        <line x1="12" y1="12" x2="12" y2="21" stroke={hovering ? '#39ff14' : '#4e7c4e'} strokeWidth="1.5" opacity="0.6" />
-      </svg>
-    </motion.div>
-  );
-};
-
 const ResourcesModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) => {
   if (!isOpen) return null;
 
@@ -3402,8 +3370,7 @@ export default function App() {
       ${largeText ? 'large-text-mode' : ''}
       ${dyslexicFont ? 'dyslexic-font-mode' : ''}
       min-h-screen flex flex-col transition-all duration-300
-    `} style={{ cursor: 'none' }}>
-      <LeafCursor />
+    `}>
       <a href="#main-content" className="skip-link font-bold focus:!top-0">Pular para o conteúdo principal</a>
 
       {/* Offline Banner */}
