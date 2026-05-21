@@ -1415,13 +1415,13 @@ const PlantarPage = ({ perfil, setPerfil, discoverPanc }: any) => {
                     <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-3 line-clamp-1">{panc.nome}</h3>
                     
                     <div className="flex gap-2 mb-4 flex-wrap">
-                      <span className={`px-2 py-1 border-2 border-ink text-[10px] font-black uppercase ${panc.dificuldade === 'F\u00e1cil' ? 'bg-green-400 text-ink' : 'bg-orange-400 text-ink'}`}>Dificuldade: {panc.dificuldade}</span>
+                      <span className={`px-2 py-1 border-2 border-ink text-[10px] font-black uppercase ${panc.dificuldade === 'Fácil' ? 'bg-green-400 text-ink' : 'bg-orange-400 text-ink'}`}>Dificuldade: {panc.dificuldade}</span>
                       <span className="px-2 py-1 border-2 border-ink bg-gray-200 text-ink text-[10px] font-black uppercase">{panc.espaco}</span>
                       <span className="px-2 py-1 border-2 border-ink bg-blue-300 text-ink text-[10px] font-black uppercase">{panc.tempoColheita}</span>
                     </div>
 
                     <div className="flex items-center gap-4 mb-4 bg-gray-50 border-2 border-ink p-2 w-fit">
-                      <div className="flex items-center gap-1" title="Necessidade de \u00c1gua">
+                      <div className="flex items-center gap-1" title="Necessidade de Água">
                         <Droplets size={14} className={panc.rega >= 1 ? "text-blue-500 fill-blue-500" : "text-gray-300"} />
                         <Droplets size={14} className={panc.rega >= 2 ? "text-blue-500 fill-blue-500" : "text-gray-300"} />
                         <Droplets size={14} className={panc.rega >= 3 ? "text-blue-500 fill-blue-500" : "text-gray-300"} />
@@ -1463,11 +1463,11 @@ const PlantarPage = ({ perfil, setPerfil, discoverPanc }: any) => {
                     <div className="p-4 md:p-6 space-y-4">
                       {/* Resumo cultivo */}
                       <div className="bg-white border-2 border-ink p-4 shadow-[4px_4px_0px_rgba(0,0,0,1)]">
-                        <p className="font-black uppercase text-xs text-ink mb-2">Resumo Agroecol\u00f3gico</p>
+                        <p className="font-black uppercase text-xs text-ink mb-2">Resumo Agroecológico</p>
                         <p className="text-sm font-medium text-terra-900 leading-relaxed">{panc.cultivo}</p>
                       </div>
 
-                      {/* Guia detalhado num formato vertical confort\u00e1vel para leitura */}
+                      {/* Guia detalhado num formato vertical confortável para leitura */}
                       {panc.comoPlantarDetalhado && (
                         <div className="bg-white border-2 border-ink p-4 shadow-[4px_4px_0px_rgba(0,0,0,1)] space-y-4">
                           <p className="font-black uppercase text-xs text-ink border-b-2 border-ink pb-2 mb-4">Passo a Passo</p>
