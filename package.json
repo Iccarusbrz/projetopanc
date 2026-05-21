@@ -7,7 +7,9 @@
     "node": "20.x"
   },
   "overrides": {
-    "workbox-build": "^7.3.0"
+    "workbox-build": "^7.3.0",
+    "lodash": "4.17.21",
+    "lodash-es": "4.17.21"
   },
   "scripts": {
     "dev": "tsx server.ts",
