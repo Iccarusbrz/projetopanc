@@ -159,6 +159,7 @@ async function startServer() {
             fontSrc:        ["'self'", 'fonts.gstatic.com'],
             mediaSrc:       ["'self'", 'blob:'],
             workerSrc:      ["'self'", 'blob:'],
+            frameSrc:       ["'self'", 'https://www.youtube.com', 'https://www.youtube-nocookie.com'],
             manifestSrc:    ["'self'"],
             frameAncestors: ["'none'"],
             baseUri:        ["'none'"],
