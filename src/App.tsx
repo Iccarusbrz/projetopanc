@@ -3331,11 +3331,15 @@ const ResourcesModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => v
 };
 
 // ── Profile mapping and merging helpers for Supabase ──
-const mapDbToPerfil = (dbProfile: any, localPerfil: any) => {
+const mapDbToPerfil = (dbProfile: any, localPerfil: any, userObj?: any) => {
   if (!dbProfile) return localPerfil;
+  const authName = userObj?.user_metadata?.full_name || '';
+  const localName = (localPerfil.nome && localPerfil.nome !== 'Explorador PANC' && localPerfil.nome !== 'Meu Passaporte') ? localPerfil.nome : '';
+  const finalName = dbProfile.nome || authName || localName || 'Explorador PANC';
+
   return {
     ...localPerfil,
-    nome: dbProfile.nome || localPerfil.nome || '',
+    nome: finalName,
     bairro: dbProfile.bairro || localPerfil.bairro || '',
     whatsapp: dbProfile.whatsapp || localPerfil.whatsapp || '',
     bio: dbProfile.bio || localPerfil.bio || '',
@@ -3531,7 +3535,7 @@ export default function App() {
       
       let merged: any;
       if (dbProfile) {
-        const mappedRemote = mapDbToPerfil(dbProfile, currentLocal);
+        const mappedRemote = mapDbToPerfil(dbProfile, currentLocal, userObj);
         merged = mergeProfiles(currentLocal, mappedRemote);
       } else {
         // If profile doesn't exist in DB yet, create it with local data
