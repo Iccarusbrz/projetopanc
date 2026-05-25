@@ -80,7 +80,7 @@ Para não errar, nós usamos os **"Sentidos do Caçador de PANCs"**:
 
 #### A REGRA DE OURO
 ***Na dúvida, NÃO COMA.*** 
-Acha que encontrou uma PANC, mas não tem 100% de certeza? Tire uma foto com o celular, abra o aplicativo Projeto PANC e mostre para um especialista ou vizinho mais velho.
+Acha que encontrou uma PANC, mas não tem 100% de certeza? Tire uma foto com o celular, abra o aplicativo Pancs no Quintal e mostre para um especialista ou vizinho mais velho.
     `
   },
   cultivo: {

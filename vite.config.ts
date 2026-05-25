@@ -14,8 +14,8 @@ export default defineConfig(({mode}) => {
         registerType: 'autoUpdate',
         includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'masked-icon.svg'],
         manifest: {
-          name: 'Projeto PANC: Passaporte PANC',
-          short_name: 'Projeto PANC',
+          name: 'Pancs no Quintal: Passaporte PANC',
+          short_name: 'Pancs no Quintal',
           description: 'Descubra e cultive Plantas Alimentícias Não Convencionais em Sorocaba.',
           theme_color: '#22c55e',
           background_color: '#fefce8',

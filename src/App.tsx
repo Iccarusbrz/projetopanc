@@ -455,7 +455,7 @@ const Navbar = ({ lowData, setLowData, activeTab, setActiveTab, onPassaporteClic
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => setActiveTab('home')}>
             <div className="flex items-center space-x-2">
             <Leaf className="w-8 h-8 text-terra-500" />
-            <span className="font-display font-bold text-lg hidden sm:block">PROJETO <span className="text-terra-500">PANC</span></span>
+            <span className="font-display font-bold text-lg hidden sm:block">PANCS NO <span className="text-terra-500">QUINTAL</span></span>
           </div>
           </div>
 
@@ -1164,7 +1164,7 @@ const AprenderPage = ({ perfil, setPerfil }: any) => {
           <BookOpen size={36} className="text-neon-blue" />
           <div>
             <h2 className="text-3xl font-display font-bold text-terra-800 mb-4">Biblioteca Digital PANC</h2>
-            <p className="font-bold text-terra-600">Baixe os materiais oficiais e e-books da rede Projeto PANC.</p>
+            <p className="font-bold text-terra-600">Baixe os materiais oficiais e e-books da rede Pancs no Quintal.</p>
           </div>
         </div>
         
@@ -1888,7 +1888,7 @@ const PrivacidadePage = () => (
       
       <div className="space-y-8 text-lg font-bold leading-relaxed">
         <section className="border-l-8 border-ink pl-8 py-4">
-          <p>Sua privacidade é fundamental. No <span className="text-neon-green">PROJETO PANC</span>, operamos sob a lógica da transparência radical e coletividade.</p>
+          <p>Sua privacidade é fundamental. No <span className="text-neon-green">PANCS NO QUINTAL</span>, operamos sob a lógica da transparência radical e coletividade.</p>
         </section>
 
         <section className="space-y-4">
@@ -1923,7 +1923,7 @@ const TermosPage = () => (
 
                 <section className="space-y-4">
                     <h2 className="text-2xl font-black uppercase flex items-center gap-2 italic"><AlertTriangle className="text-orange-400" /> Segurança Culinária</h2>
-                    <p className="text-terra-600">Toda identificação de planta feita por vídeo ou foto deve ser validada por fontes confiáveis antes do consumo. O Projeto PANC é uma ferramenta de apoio educacional e não se responsabiliza por intoxicações decorrentes de identificação equivocada fora de nossas mentorias presenciais.</p>
+                    <p className="text-terra-600">Toda identificação de planta feita por vídeo ou foto deve ser validada por fontes confiáveis antes do consumo. O Pancs no Quintal é uma ferramenta de apoio educacional e não se responsabiliza por intoxicações decorrentes de identificação equivocada fora de nossas mentorias presenciais.</p>
                 </section>
 
                 <section className="space-y-4">
@@ -1988,7 +1988,7 @@ const Footer = ({ setActiveTab, setIsResourcesOpen }: any) => (
       <div className="md:col-span-2">
         <div className="flex items-center space-x-2 mb-6 md:mb-0">
           <Leaf className="w-8 h-8 text-terra-200" />
-          <span className="font-display font-bold text-xl">PROJETO PANC</span>
+          <span className="font-display font-bold text-xl">PANCS NO QUINTAL</span>
         </div>
         <p className="text-terra-300 max-w-md mb-8">
           Uma iniciativa de regeneração urbana e social em Sorocaba. Transformando territórios através da educação, ecologia e tecnologia.
@@ -2050,7 +2050,7 @@ const Footer = ({ setActiveTab, setIsResourcesOpen }: any) => (
       </div>
     </div>
     <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-terra-500">
-      <p>© 2026 Projeto PANC Sorocaba. Feito com ❤️ no mutirão.</p>
+      <p>© 2026 Pancs no Quintal Sorocaba. Feito com ❤️ no mutirão.</p>
       <div className="flex gap-6">
         <button onClick={() => alert('Política de Privacidade e LGPD será publicada na versão final do Diário Oficial.')} className="hover:underline">Privacidade & LGPD</button>
         <button onClick={() => alert('Termos de Uso em elaboração.')} className="hover:underline">Termos de Uso</button>
@@ -2185,7 +2185,7 @@ const BibliotecaPage = ({ targetPancFilter, setTargetPancFilter, discoverPanc, t
 
       <div className="mb-10 text-center max-w-2xl mx-auto">
           <h2 className="text-3xl font-display font-bold text-terra-800 mb-4">Downloads Gratuitos</h2>
-          <p className="text-sm text-terra-600 mb-6 font-bold">Apostilas gratuitas financiadas pelo Projeto PANC.</p>
+          <p className="text-sm text-terra-600 mb-6 font-bold">Apostilas gratuitas financiadas pelo Pancs no Quintal.</p>
           <div className="bg-yellow-100 p-4 rounded-lg flex items-center shadow-inner mt-4 border border-yellow-300">
           <div className="space-y-4">
             {EBOOKS.map((ebook) => (
@@ -2693,7 +2693,7 @@ const PassaporteModal = ({ isOpen, onClose, perfil, setPerfil }: any) => {
     </div>
     <div class="footer-right">
       <div class="signature-line"></div>
-      <div>Coordenação do Projeto PANC</div>
+      <div>Coordenação do Pancs no Quintal</div>
       <div style="font-size:10px;color:#888">Bairros Vivos — Sorocaba/SP</div>
     </div>
   </div>
@@ -2713,7 +2713,7 @@ const PassaporteModal = ({ isOpen, onClose, perfil, setPerfil }: any) => {
 
   // ── Share ──
   const sharePassaporte = () => {
-    const text = `🌿 *Meu Passaporte PANC*\n\n${perfil.nome || 'Explorador'}\nNível: ${level.name} ${level.icon} (${perfil.xp} XP)\nPANCs: ${discoveredCount}/${totalPancs}\nConquistas: ${unlockedCount}/${achievements.length}\n\n🌱 Projeto PANC`;
+    const text = `🌿 *Meu Passaporte PANC*\n\n${perfil.nome || 'Explorador'}\nNível: ${level.name} ${level.icon} (${perfil.xp} XP)\nPANCs: ${discoveredCount}/${totalPancs}\nConquistas: ${unlockedCount}/${achievements.length}\n\n🌱 Pancs no Quintal`;
     if (navigator.share) {
       navigator.share({ title: 'Meu Passaporte PANC', text });
     } else {
@@ -3227,7 +3227,7 @@ const ResourcesModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => v
 
         <div className="flex-grow overflow-y-auto p-6 space-y-4 custom-scrollbar">
           <p className="text-sm font-bold text-terra-600 mb-6 border-l-4 border-neon-blue pl-4 italic">
-            Conhecimento é a base da segurança. Baixe os guias oficiais financiados e selecionados pelo Projeto PANC Sorocaba.
+            Conhecimento é a base da segurança. Baixe os guias oficiais financiados e selecionados pelo Pancs no Quintal Sorocaba.
           </p>
           
           <div className="grid grid-cols-1 gap-4">
@@ -3254,7 +3254,7 @@ const ResourcesModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => v
         </div>
 
         <div className="p-4 bg-ink text-white text-[10px] font-black uppercase tracking-widest text-center">
-          Projeto PANC Sorocaba • Conhecimento Livre • 2026
+          Pancs no Quintal Sorocaba • Conhecimento Livre • 2026
         </div>
       </motion.div>
     </div>

@@ -144,7 +144,7 @@ const recipes = [
     porcoes: 'Variadas',
     ingredientes: [
       'Este e-book reune 100 receitas com diversas PANCs.',
-      'Organizado pelo Projeto PANC Sorocaba.',
+      'Organizado pelo Pancs no Quintal Sorocaba.',
       'Inclui receitas faceis, medias e avancadas.',
     ],
     preparo: [
@@ -216,7 +216,7 @@ function createPDF(recipe) {
   recipe.preparo.forEach(s => lines.push('  ' + s));
   lines.push('');
   lines.push('-------------------------------------------');
-  lines.push('Projeto PANC Sorocaba - Bairros Vivos');
+  lines.push('Pancs no Quintal Sorocaba - Bairros Vivos');
   lines.push('www.projetopanc.com.br');
 
   const textContent = lines.join('\n');

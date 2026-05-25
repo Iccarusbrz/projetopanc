@@ -1,5 +1,5 @@
 {
-  "name": "Projeto PANC",
+  "name": "Pancs no Quintal",
   "version": "1.0",
   "description": "Mapa vivo de PANCs (Plantas Alimentícias Não Convencionais) em Sorocaba. Aprenda a identificar, plantar, cozinhar e vender.",
   "requestFramePermissions": ["geolocation"]

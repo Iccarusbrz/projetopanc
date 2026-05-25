@@ -58,7 +58,7 @@ class CertificatePDF(FPDF):
             self.image(logo_path, x=133, y=15, w=30)
         else:
             self.set_font("Helvetica", "B", 30)
-            self.text(125, 30, "PROJETO PANC")
+            self.text(125, 30, "PANCS NO QUINTAL")
 
         # Title
         self.set_y(60)
@@ -70,7 +70,7 @@ class CertificatePDF(FPDF):
         # Body
         self.ln(20)
         self.set_font("Helvetica", "", 18)
-        text = f"O Projeto PANC Sorocaba reconhece com mérito que"
+        text = f"O Pancs no Quintal Sorocaba reconhece com mérito que"
         self.cell(0, 10, text, ln=True, align="C")
         
         self.ln(10)
