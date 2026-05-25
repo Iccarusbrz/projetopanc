@@ -3421,24 +3421,25 @@ export default function App() {
   const [selectedPancId, setSelectedPancId] = useState<string | null>(null);
 
   // ── Persistence key ──
-  const STORAGE_KEY = 'bairros_vivos_perfil_v1';
+  const STORAGE_KEY = 'bairros_vivos_perfil_v2';
 
-  // Demo default — all achievements unlocked for presentation
+  // Demo default — reset to zero for proper user progression
   const demoPerfil = {
     nome: 'Explorador PANC',
     bairro: 'Sorocaba',
     whatsapp: '',
     bio: 'Apaixonado por plantas alimentícias não convencionais do quintal.',
     fotoUrl: '',
-    isVerificado: true,
-    xp: 650,
-    missoes_concluidas: 4,
-    discoveredPancs: PANCS_CATALOGO.map(p => p.id),
-    completedQuizzes: ['identificacao', 'cultivo', 'gastronomia', 'seguranca', 'empreendedorismo', 'farmacia'],
-    downloadedRecipes: ['r1', 'r2', 'r3', 'r4', 'r5'],
-    visitedRegions: ['norte', 'nordeste', 'centro', 'sudeste', 'sul'],
-    hasPerfectQuiz: true,
-    joinDate: new Date(Date.now() - 65 * 24 * 60 * 60 * 1000).toISOString(), // 65 days ago → unlocks "Veterano"
+    isVerificado: false,
+    xp: 0,
+    missoes_concluidas: 0,
+    discoveredPancs: [],
+    completedQuizzes: [],
+    downloadedRecipes: [],
+    visitedRegions: [],
+    hasPerfectQuiz: false,
+    joinDate: new Date().toISOString(),
+    plantas: [],
   };
 
   // Global Profile State — loads from localStorage, falls back to demo defaults
