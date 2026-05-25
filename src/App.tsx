@@ -10,6 +10,7 @@ import { HolographicStamp } from './components/HolographicStamp';
 import { PlantIdentifier } from './components/PlantIdentifier';
 import { FarmaciaPage } from './components/FarmaciaPage';
 import { AuthModal } from './components/AuthModal';
+import { HelpModal } from './components/HelpModal';
 import { supabase } from './lib/supabase';
 import { 
   Map as MapIcon, 
@@ -3423,6 +3424,7 @@ export default function App() {
   const [isResourcesOpen, setIsResourcesOpen] = useState(false);
   const [sessionUser, setSessionUser] = useState<any>(null);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [isHelpOpen, setIsHelpOpen] = useState(false);
 
   const [targetPancFilter, setTargetPancFilter] = useState<string | null>(null);
   const [selectedPancId, setSelectedPancId] = useState<string | null>(null);
@@ -3738,6 +3740,12 @@ export default function App() {
         }}
       />
 
+      <HelpModal 
+        isOpen={isHelpOpen}
+        onClose={() => setIsHelpOpen(false)}
+        setActiveTab={setActiveTab}
+      />
+
       <AnimatePresence>
         {isResourcesOpen && (
           <ResourcesModal 
@@ -3801,6 +3809,15 @@ export default function App() {
             </motion.div>
           )}
         </AnimatePresence>
+
+        <button 
+          aria-label="Abrir guia de ajuda"
+          onClick={() => setIsHelpOpen(true)}
+          className="w-14 h-14 rounded-full border-4 border-ink bg-amber-400 text-ink flex items-center justify-center shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:scale-110 transition-transform cursor-pointer mb-1"
+          title="Guia de Ajuda & FAQs"
+        >
+          <HelpCircle size={28} />
+        </button>
 
         <button 
           aria-label={isA11yMenuOpen ? "Fechar menu de acessibilidade" : "Abrir menu de acessibilidade"}
