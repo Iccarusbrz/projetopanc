@@ -855,11 +855,10 @@ const TabuleiroHome = ({ setActiveTab, onReceitaClick, onPancSelect }: any) => {
   );
 };
 
-const AprenderPage = ({ perfil, setPerfil }: any) => {
+const AprenderPage = ({ perfil, setPerfil, sessionUser, setIsAuthModalOpen }: any) => {
   const [activeModulo, setActiveModulo] = useState<any>(null);
   const [viewMode, setViewMode] = useState<'flashcards' | 'video' | 'texto'>('video');
   const [showQuiz, setShowQuiz] = useState(false);
-  const [modulosDesbloqueados, setModulosDesbloqueados] = useState<string[]>(['identificacao']);
   
   // Flashcards state
   const [flashcardIndex, setFlashcardIndex] = useState(0);
@@ -882,21 +881,14 @@ const AprenderPage = ({ perfil, setPerfil }: any) => {
       ...prev,
       completedQuizzes: [...(prev.completedQuizzes || []), activeModulo.id],
       hasPerfectQuiz: prev.hasPerfectQuiz || isPerfect,
-      xp: prev.xp + (isPerfect ? 100 : 50) // More XP for perfect score!
+      xp: (prev.xp || 0) + (isPerfect ? 100 : 50) // More XP for perfect score!
     }));
 
-    // Determine the next module to unlock
-    const currentIdx = MODULOS_PANC.findIndex(m => m.id === activeModulo.id);
-    if (currentIdx < MODULOS_PANC.length - 1) {
-      const nextModulo = MODULOS_PANC[currentIdx + 1];
-      if (!modulosDesbloqueados.includes(nextModulo.id)) {
-        setModulosDesbloqueados([...modulosDesbloqueados, nextModulo.id]);
-        alert(`Parabéns! Você completou este módulo e DESBLOQUEOU: ${nextModulo.titulo}!`);
-      } else {
-        alert("Parabéns! Módulo revisado com sucesso.");
-      }
+    if (!sessionUser) {
+      alert(`Parabéns! Módulo "${activeModulo.titulo}" concluído. Seus pontos foram salvos localmente! Para sincronizar com a nuvem e garantir que não perca seu progresso, crie um Passaporte PANC.`);
+      setIsAuthModalOpen(true);
     } else {
-      alert("Incrível! Você se formou na Trilha do Saber PANC!");
+      alert(`Parabéns! Módulo "${activeModulo.titulo}" concluído. Progresso salvo na nuvem com sucesso!`);
     }
     setActiveModulo(null);
   };
@@ -1105,7 +1097,7 @@ const AprenderPage = ({ perfil, setPerfil }: any) => {
         
         <div className="flex flex-col gap-16 relative z-10 hidden md:flex">
           {MODULOS_PANC.map((modulo, index) => {
-            const isUnlocked = modulosDesbloqueados.includes(modulo.id);
+            const isCompleted = (perfil?.completedQuizzes || []).includes(modulo.id);
             const isLeft = index % 2 === 0;
 
             return (
@@ -1115,17 +1107,18 @@ const AprenderPage = ({ perfil, setPerfil }: any) => {
                 <div className={`absolute top-1/2 w-1/4 h-2 bg-ink ${isLeft ? 'left-1/2' : 'right-1/2'} z-0`}></div>
 
                 <motion.div 
-                  whileHover={isUnlocked ? { scale: 1.05 } : {}}
-                  className={`w-[45%] bg-white border-4 border-ink shadow-[8px_8px_0px_rgba(0,0,0,1)] p-6 relative z-10 transition-colors ${!isUnlocked ? 'opacity-50 grayscale bg-gray-50 cursor-not-allowed' : 'cursor-pointer hover:bg-yellow-50'}`}
-                  onClick={() => isUnlocked ? setActiveModulo(modulo) : alert('Conclua o módulo anterior para desbloquear!')}
+                  whileHover={{ scale: 1.03 }}
+                  className="w-[45%] bg-white border-4 border-ink shadow-[8px_8px_0px_rgba(0,0,0,1)] p-6 relative z-10 transition-colors cursor-pointer hover:bg-yellow-50"
+                  onClick={() => setActiveModulo(modulo)}
                 >
                   <div className="flex justify-between items-start mb-4">
-                    <div className={`w-12 h-12 ${isUnlocked ? modulo.cor : 'bg-gray-400'} border-2 border-ink flex items-center justify-center flex-shrink-0 shadow-[4px_4px_0px_rgba(0,0,0,1)]`}>
-                      {isUnlocked ? <Unlock size={20} className="text-ink" /> : <Lock size={20} className="text-ink" />}
+                    <div className={`w-12 h-12 ${isCompleted ? 'bg-neon-green' : modulo.cor} border-2 border-ink flex items-center justify-center flex-shrink-0 shadow-[4px_4px_0px_rgba(0,0,0,1)]`}>
+                      {isCompleted ? <CheckCircle2 size={20} className="text-ink" /> : <Unlock size={20} className="text-ink" />}
                     </div>
                     <div className="flex gap-2">
-                      <span className={`text-[10px] font-black uppercase border border-ink px-2 py-1 ${isUnlocked ? 'bg-neon-green' : 'bg-transparent text-gray-500'}`}>Nível {index + 1}</span>
-                      {index === 0 && isUnlocked && <span className="text-[10px] font-black uppercase border border-ink text-ink bg-yellow-400 px-2 py-1 animate-pulse">Começar</span>}
+                      <span className={`text-[10px] font-black uppercase border border-ink px-2 py-1 ${isCompleted ? 'bg-neon-green text-ink' : 'bg-neon-blue text-white'}`}>
+                        {isCompleted ? 'Concluído' : `Módulo ${index + 1}`}
+                      </span>
                     </div>
                   </div>
                   <h3 className="text-xl font-black uppercase mb-2">{modulo.titulo}</h3>
@@ -1134,8 +1127,8 @@ const AprenderPage = ({ perfil, setPerfil }: any) => {
                 
                 {/* Map Node (The Circle in the middle) */}
                 <div className="absolute left-[50%] top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
-                  <div className={`w-16 h-16 rounded-full border-4 border-ink flex items-center justify-center shadow-[4px_4px_0px_rgba(0,0,0,1)] ${isUnlocked ? 'bg-neon-blue' : 'bg-gray-300'}`}>
-                    <span className="text-2xl font-black">{index + 1}</span>
+                  <div className={`w-16 h-16 rounded-full border-4 border-ink flex items-center justify-center shadow-[4px_4px_0px_rgba(0,0,0,1)] ${isCompleted ? 'bg-neon-green' : 'bg-neon-blue'}`}>
+                    {isCompleted ? <CheckCircle2 size={24} className="text-ink" /> : <span className="text-2xl font-black">{index + 1}</span>}
                   </div>
                 </div>
 
@@ -1147,20 +1140,21 @@ const AprenderPage = ({ perfil, setPerfil }: any) => {
         {/* Mobile Fallback (Simpler List) */}
         <div className="flex flex-col gap-6 md:hidden">
           {MODULOS_PANC.map((modulo, index) => {
-            const isUnlocked = modulosDesbloqueados.includes(modulo.id);
+            const isCompleted = (perfil?.completedQuizzes || []).includes(modulo.id);
             return (
               <div 
                 key={modulo.id} 
-                onClick={() => isUnlocked ? setActiveModulo(modulo) : alert('Conclua o módulo anterior para desbloquear!')}
-                className={`bg-white border-4 border-ink p-6 shadow-[8px_8px_0px_rgba(0,0,0,1)] flex gap-4 items-center ${!isUnlocked ? 'opacity-60 grayscale bg-gray-50 cursor-not-allowed' : 'cursor-pointer hover:bg-yellow-50'}`}
+                onClick={() => setActiveModulo(modulo)}
+                className="bg-white border-4 border-ink p-6 shadow-[8px_8px_0px_rgba(0,0,0,1)] flex gap-4 items-center cursor-pointer hover:bg-yellow-50"
               >
-                <div className={`w-16 h-16 rounded-full border-4 border-ink flex-shrink-0 flex items-center justify-center shadow-[2px_2px_0px_rgba(0,0,0,1)] ${isUnlocked ? modulo.cor : 'bg-gray-300'}`}>
-                   {isUnlocked ? <Unlock size={24} className="text-ink" /> : <Lock size={24} className="text-ink" />}
+                <div className={`w-16 h-16 rounded-full border-4 border-ink flex-shrink-0 flex items-center justify-center shadow-[2px_2px_0px_rgba(0,0,0,1)] ${isCompleted ? 'bg-neon-green' : modulo.cor}`}>
+                   {isCompleted ? <CheckCircle2 size={24} className="text-ink" /> : <Unlock size={24} className="text-ink" />}
                 </div>
                 <div>
                   <div className="flex gap-2 mb-1">
-                    <span className={`text-[10px] font-black uppercase inline-block ${isUnlocked ? 'text-neon-green bg-ink px-2 py-0.5' : 'text-gray-500'}`}>Módulo {index + 1}</span>
-                    {index === 0 && isUnlocked && <span className="text-[10px] font-black uppercase text-ink bg-neon-green px-2 py-0.5 animate-pulse">Começar</span>}
+                    <span className={`text-[10px] font-black uppercase inline-block ${isCompleted ? 'text-ink bg-neon-green px-2 py-0.5' : 'text-white bg-neon-blue px-2 py-0.5'}`}>
+                      {isCompleted ? 'Concluído' : `Módulo ${index + 1}`}
+                    </span>
                   </div>
                   <h3 className="text-lg font-black uppercase leading-tight">{modulo.titulo}</h3>
                 </div>
@@ -2841,7 +2835,17 @@ const PassaporteModal = ({ isOpen, onClose, perfil, setPerfil, sessionUser, setI
                 </button>
               </div>
               {perfil.xp >= 100 && (
-                <button onClick={generateCertificate} className="w-full py-2.5 bg-neon-green border-2 border-ink font-black uppercase text-xs shadow-[3px_3px_0px_rgba(0,0,0,1)] hover:shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                <button 
+                  onClick={() => {
+                    if (!sessionUser) {
+                      alert("Crie uma conta ou faça login no seu Passaporte PANC para poder baixar o certificado oficial!");
+                      setIsAuthModalOpen(true);
+                    } else {
+                      generateCertificate();
+                    }
+                  }} 
+                  className="w-full py-2.5 bg-neon-green border-2 border-ink font-black uppercase text-xs shadow-[3px_3px_0px_rgba(0,0,0,1)] hover:shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2"
+                >
                   <Award size={14} /> Baixar Certificado
                 </button>
               )}
@@ -3199,6 +3203,12 @@ const PassaporteModal = ({ isOpen, onClose, perfil, setPerfil, sessionUser, setI
                         <span className="text-xs font-black text-neon-green block">+{mission.xp} XP</span>
                         <button
                           onClick={() => {
+                            if (!sessionUser) {
+                              alert("Crie uma conta ou faça login no seu Passaporte PANC para poder resgatar missões e ganhar prêmios!");
+                              onClose(); // Close PassaporteModal
+                              setIsAuthModalOpen(true); // Open AuthModal
+                              return;
+                            }
                             playSFX('mission');
                             mission.action();
                             // Delay then hide the mission with animation
@@ -3236,7 +3246,18 @@ const PassaporteModal = ({ isOpen, onClose, perfil, setPerfil, sessionUser, setI
                   <Award size={24} className="text-emerald-600 mx-auto mb-2" />
                   <h4 className="font-black text-sm uppercase text-ink mb-1">Certificado disponível!</h4>
                   <p className="text-[10px] font-bold text-terra-500 mb-3">Você alcançou {perfil.xp} XP. Baixe seu certificado.</p>
-                  <button onClick={generateCertificate} className="px-4 py-2 bg-neon-green border-2 border-ink font-black uppercase text-xs shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 transition-all">
+                  <button 
+                    onClick={() => {
+                      if (!sessionUser) {
+                        alert("Crie uma conta ou faça login no seu Passaporte PANC para poder baixar o certificado oficial!");
+                        onClose();
+                        setIsAuthModalOpen(true);
+                      } else {
+                        generateCertificate();
+                      }
+                    }} 
+                    className="px-4 py-2 bg-neon-green border-2 border-ink font-black uppercase text-xs shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 transition-all"
+                  >
                     Baixar Certificado
                   </button>
                 </div>
@@ -3657,7 +3678,14 @@ export default function App() {
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
             {activeTab === 'home' && <TabuleiroHome setActiveTab={setActiveTab} onReceitaClick={handleReceitaClick} onPancSelect={setSelectedPancId} />}
-            {activeTab === 'aprender' && <AprenderPage perfil={perfil} setPerfil={setPerfil} />}
+            {activeTab === 'aprender' && (
+              <AprenderPage 
+                perfil={perfil} 
+                setPerfil={setPerfil} 
+                sessionUser={sessionUser}
+                setIsAuthModalOpen={setIsAuthModalOpen}
+              />
+            )}
             {activeTab === 'farmacia' && <FarmaciaPage />}
             {activeTab === 'plantar' && <PlantarPage perfil={perfil} setPerfil={setPerfil} discoverPanc={discoverPancById} />}
             {activeTab === 'biblioteca' && <BibliotecaPage discoverPanc={discoverPancById} trackDownload={trackRecipeDownload} targetPancFilter={targetPancFilter} setTargetPancFilter={setTargetPancFilter} />}
