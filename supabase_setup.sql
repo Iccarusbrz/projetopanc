@@ -16,7 +16,8 @@ create table public.profiles (
   visited_regions jsonb default '[]'::jsonb,
   has_perfect_quiz boolean default false,
   join_date timestamp with time zone default timezone('utc'::text, now()),
-  is_admin boolean default false
+  is_admin boolean default false,
+  plantas jsonb default '[]'::jsonb
 );
 
 -- 2. Habilita Segurança a Nível de Linha (RLS)

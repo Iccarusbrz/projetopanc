@@ -9,6 +9,8 @@ import { InventarioSementes } from './components/InventarioSementes';
 import { HolographicStamp } from './components/HolographicStamp';
 import { PlantIdentifier } from './components/PlantIdentifier';
 import { FarmaciaPage } from './components/FarmaciaPage';
+import { AuthModal } from './components/AuthModal';
+import { supabase } from './lib/supabase';
 import { 
   Map as MapIcon, 
   BookOpen, 
@@ -445,7 +447,7 @@ const QuizComponent = ({ quizData, onComplete }: any) => {
   );
 };
 
-const Navbar = ({ lowData, setLowData, activeTab, setActiveTab, onPassaporteClick }: any) => {
+const Navbar = ({ lowData, setLowData, activeTab, setActiveTab, onPassaporteClick, sessionUser, perfil }: any) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -478,8 +480,13 @@ const Navbar = ({ lowData, setLowData, activeTab, setActiveTab, onPassaporteClic
               <WifiOff size={20} />
             </button>
             
-            <button onClick={onPassaporteClick} className="btn-cyber py-1 px-4 text-sm flex items-center gap-2">
-              <User size={16} /> Passaporte
+            <button onClick={onPassaporteClick} className="btn-cyber py-1 px-3 text-sm flex items-center gap-2 max-w-[170px]">
+              {sessionUser && perfil?.fotoUrl ? (
+                <img src={perfil.fotoUrl} alt="Foto de perfil" className="w-5 h-5 rounded-full border border-ink object-cover shrink-0" />
+              ) : (
+                <User size={16} className="shrink-0" />
+              )}
+              <span className="truncate">{sessionUser ? (perfil?.nome || 'Passaporte') : 'Passaporte'}</span>
             </button>
           </div>
 
@@ -515,7 +522,12 @@ const Navbar = ({ lowData, setLowData, activeTab, setActiveTab, onPassaporteClic
                 onClick={() => { onPassaporteClick(); setIsOpen(false); }}
                 className="btn-cyber w-full mt-4 flex justify-center items-center gap-2"
               >
-                <User size={18} /> Meu Passaporte
+                {sessionUser && perfil?.fotoUrl ? (
+                  <img src={perfil.fotoUrl} alt="Foto de perfil" className="w-5 h-5 rounded-full border border-ink object-cover shrink-0" />
+                ) : (
+                  <User size={18} className="shrink-0" />
+                )}
+                <span>{sessionUser ? (perfil?.nome || 'Meu Passaporte') : 'Meu Passaporte'}</span>
               </button>
             </div>
           </motion.div>
@@ -2408,7 +2420,7 @@ const CelebrationOverlay = ({ show, color = '#22c55e' }: { show: boolean; color?
   );
 };
 
-const PassaporteModal = ({ isOpen, onClose, perfil, setPerfil }: any) => {
+const PassaporteModal = ({ isOpen, onClose, perfil, setPerfil, sessionUser, setIsAuthModalOpen, handleLogout }: any) => {
   const [isEditing, setIsEditing] = useState(false);
   const [formPerfil, setFormPerfil] = useState(perfil);
   const [activeSection, setActiveSection] = useState<'perfil' | 'selos' | 'stats' | 'conquistas' | 'missoes'>('perfil');
@@ -2833,6 +2845,42 @@ const PassaporteModal = ({ isOpen, onClose, perfil, setPerfil }: any) => {
                   <Award size={14} /> Baixar Certificado
                 </button>
               )}
+
+              {/* Cloud Sync Status Card */}
+              <div className="border-2 border-ink p-3.5 bg-terra-50 text-xs font-bold space-y-2 mt-4 shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+                <div className="flex justify-between items-center border-b border-dashed border-terra-200 pb-1.5">
+                  <span className="uppercase text-[9px] font-black text-terra-500 tracking-wider">Sincronização na Nuvem</span>
+                  {sessionUser ? (
+                    <span className="text-emerald-600 font-black uppercase text-[10px] flex items-center gap-1">✓ Conectado</span>
+                  ) : (
+                    <span className="text-orange-600 font-black uppercase text-[10px]">⚠ Apenas Local</span>
+                  )}
+                </div>
+                {sessionUser ? (
+                  <p className="text-terra-700 text-[10px] leading-relaxed">Seu progresso está salvo de forma segura na nuvem do Supabase associado a <strong>{sessionUser.email}</strong>.</p>
+                ) : (
+                  <p className="text-terra-700 text-[10px] leading-relaxed">Seu progresso atual está salvo apenas neste navegador. Crie uma conta ou entre para sincronizar suas conquistas e jogar de outros dispositivos!</p>
+                )}
+                
+                {sessionUser ? (
+                  <button 
+                    onClick={handleLogout} 
+                    className="w-full py-2 border-2 border-ink bg-red-100 hover:bg-red-200 text-red-700 uppercase font-black text-[10px] tracking-wider transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5"
+                  >
+                    Sair da Conta (Logout)
+                  </button>
+                ) : (
+                  <button 
+                    onClick={() => {
+                      onClose(); // Close PassaporteModal
+                      setIsAuthModalOpen(true); // Open AuthModal
+                    }} 
+                    className="w-full py-2 border-2 border-ink bg-neon-green text-ink hover:bg-white hover:text-ink uppercase font-black text-[10px] tracking-wider transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5"
+                  >
+                    Criar Passaporte ou Entrar
+                  </button>
+                )}
+              </div>
             </div>
           )}
 
@@ -3261,12 +3309,92 @@ const ResourcesModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => v
   );
 };
 
+// ── Profile mapping and merging helpers for Supabase ──
+const mapDbToPerfil = (dbProfile: any, localPerfil: any) => {
+  if (!dbProfile) return localPerfil;
+  return {
+    ...localPerfil,
+    nome: dbProfile.nome || localPerfil.nome || '',
+    bairro: dbProfile.bairro || localPerfil.bairro || '',
+    whatsapp: dbProfile.whatsapp || localPerfil.whatsapp || '',
+    bio: dbProfile.bio || localPerfil.bio || '',
+    fotoUrl: dbProfile.foto_url || localPerfil.fotoUrl || '',
+    isVerificado: dbProfile.is_verificado !== undefined ? dbProfile.is_verificado : localPerfil.isVerificado,
+    xp: dbProfile.xp !== undefined ? dbProfile.xp : localPerfil.xp,
+    missoes_concluidas: dbProfile.missoes_concluidas !== undefined ? dbProfile.missoes_concluidas : localPerfil.missoes_concluidas,
+    discoveredPancs: Array.isArray(dbProfile.discovered_pancs) ? dbProfile.discovered_pancs : localPerfil.discoveredPancs || [],
+    completedQuizzes: Array.isArray(dbProfile.completed_quizzes) ? dbProfile.completed_quizzes : localPerfil.completedQuizzes || [],
+    downloadedRecipes: Array.isArray(dbProfile.downloaded_recipes) ? dbProfile.downloaded_recipes : localPerfil.downloadedRecipes || [],
+    visitedRegions: Array.isArray(dbProfile.visited_regions) ? dbProfile.visited_regions : localPerfil.visitedRegions || [],
+    hasPerfectQuiz: dbProfile.has_perfect_quiz !== undefined ? dbProfile.has_perfect_quiz : localPerfil.hasPerfectQuiz,
+    joinDate: dbProfile.join_date || localPerfil.joinDate || new Date().toISOString(),
+    plantas: Array.isArray(dbProfile.plantas) ? dbProfile.plantas : localPerfil.plantas || [],
+    isAdmin: dbProfile.is_admin || false,
+  };
+};
+
+const mapPerfilToDb = (perfil: any) => {
+  return {
+    nome: perfil.nome,
+    bairro: perfil.bairro,
+    whatsapp: perfil.whatsapp,
+    bio: perfil.bio,
+    foto_url: perfil.fotoUrl,
+    is_verificado: perfil.isVerificado,
+    xp: perfil.xp,
+    missoes_concluidas: perfil.missoes_concluidas,
+    discovered_pancs: perfil.discoveredPancs || [],
+    completed_quizzes: perfil.completedQuizzes || [],
+    downloaded_recipes: perfil.downloadedRecipes || [],
+    visited_regions: perfil.visitedRegions || [],
+    has_perfect_quiz: perfil.hasPerfectQuiz,
+    join_date: perfil.joinDate,
+    plantas: perfil.plantas || [],
+  };
+};
+
+const mergePlants = (localPlants: any[], remotePlants: any[]) => {
+  const map = new Map();
+  remotePlants.forEach(p => map.set(p.id, p));
+  localPlants.forEach(p => {
+    if (!map.has(p.id)) {
+      map.set(p.id, p);
+    } else {
+      map.set(p.id, { ...map.get(p.id), ...p });
+    }
+  });
+  return Array.from(map.values());
+};
+
+const mergeProfiles = (local: any, remote: any) => {
+  return {
+    nome: remote.nome || local.nome || 'Explorador PANC',
+    bairro: remote.bairro || local.bairro || 'Sorocaba',
+    whatsapp: remote.whatsapp || local.whatsapp || '',
+    bio: remote.bio || local.bio || '',
+    fotoUrl: remote.fotoUrl || local.fotoUrl || '',
+    isVerificado: remote.isVerificado || local.isVerificado || false,
+    xp: Math.max(local.xp || 0, remote.xp || 0),
+    missoes_concluidas: Math.max(local.missoes_concluidas || 0, remote.missoes_concluidas || 0),
+    discoveredPancs: Array.from(new Set([...(local.discoveredPancs || []), ...(remote.discoveredPancs || [])])),
+    completedQuizzes: Array.from(new Set([...(local.completedQuizzes || []), ...(remote.completedQuizzes || [])])),
+    downloadedRecipes: Array.from(new Set([...(local.downloadedRecipes || []), ...(remote.downloadedRecipes || [])])),
+    visitedRegions: Array.from(new Set([...(local.visitedRegions || []), ...(remote.visitedRegions || [])])),
+    hasPerfectQuiz: local.hasPerfectQuiz || remote.hasPerfectQuiz || false,
+    joinDate: remote.joinDate || local.joinDate || new Date().toISOString(),
+    plantas: mergePlants(local.plantas || [], remote.plantas || []),
+    isAdmin: remote.isAdmin || false,
+  };
+};
+
 // Main App Component
 export default function App() {
   const [lowData, setLowData] = useState(false);
   const [activeTab, setActiveTab] = useState('home');
   const [isPassaporteOpen, setIsPassaporteOpen] = useState(false);
   const [isResourcesOpen, setIsResourcesOpen] = useState(false);
+  const [sessionUser, setSessionUser] = useState<any>(null);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
 
   const [targetPancFilter, setTargetPancFilter] = useState<string | null>(null);
   const [selectedPancId, setSelectedPancId] = useState<string | null>(null);
@@ -3331,7 +3459,113 @@ export default function App() {
   };
 
 
-  // ── Persist to localStorage on every change ──
+  // ── Sync profile from Supabase and handle merge ──
+  const syncProfileFromSupabase = async (userObj: any) => {
+    try {
+      // 1. Fetch current profile from Supabase
+      const { data: dbProfile, error } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', userObj.id)
+        .single();
+
+      if (error && error.code !== 'PGRST116') {
+        console.error("Erro ao buscar perfil:", error);
+        return;
+      }
+
+      // Check if this is the admin email
+      const isAdminEmail = userObj.email === 'admin@bairrosvivos.com';
+
+      // 2. If it's the admin email, force unlock everything
+      if (isAdminEmail) {
+        const adminData = {
+          nome: 'Administrador PANC',
+          bairro: 'Sorocaba',
+          whatsapp: '',
+          bio: 'Conta de Administrador do site Pancs no Quintal.',
+          fotoUrl: '',
+          isVerificado: true,
+          xp: 1000,
+          missoes_concluidas: 4,
+          discoveredPancs: PANCS_CATALOGO.map(p => p.id),
+          completedQuizzes: ['identificacao', 'cultivo', 'gastronomia', 'seguranca', 'empreendedorismo', 'farmacia'],
+          downloadedRecipes: ['r1', 'r2', 'r3', 'r4', 'r5'],
+          visitedRegions: ['norte', 'nordeste', 'centro', 'sudeste', 'sul'],
+          hasPerfectQuiz: true,
+          joinDate: new Date().toISOString(),
+          plantas: [],
+          isAdmin: true,
+        };
+        setPerfil(adminData);
+        const dbData = mapPerfilToDb(adminData);
+        await supabase.from('profiles').upsert({ id: userObj.id, email: userObj.email, ...dbData });
+        return;
+      }
+
+      // 3. Otherwise, do regular merging
+      const currentLocalStr = localStorage.getItem(STORAGE_KEY);
+      const currentLocal = currentLocalStr ? JSON.parse(currentLocalStr) : {};
+      
+      let merged: any;
+      if (dbProfile) {
+        const mappedRemote = mapDbToPerfil(dbProfile, currentLocal);
+        merged = mergeProfiles(currentLocal, mappedRemote);
+      } else {
+        // If profile doesn't exist in DB yet, create it with local data
+        merged = {
+          ...demoPerfil,
+          ...currentLocal,
+          nome: userObj.user_metadata?.full_name || currentLocal.nome || 'Explorador PANC',
+          email: userObj.email,
+        };
+      }
+
+      setPerfil(merged);
+
+      // Save back to DB to ensure DB has the merged fields
+      const dbData = mapPerfilToDb(merged);
+      await supabase.from('profiles').upsert({ id: userObj.id, email: userObj.email, ...dbData });
+    } catch (err) {
+      console.error("Erro na sincronização do perfil:", err);
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      await supabase.auth.signOut();
+      localStorage.removeItem(STORAGE_KEY);
+      window.location.reload();
+    } catch (err) {
+      console.error("Erro ao fazer logout:", err);
+    }
+  };
+
+  // ── Listen to Supabase Authentication State Changes ──
+  useEffect(() => {
+    // Check initial session
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSessionUser(session?.user ?? null);
+      if (session?.user) {
+        syncProfileFromSupabase(session.user);
+      }
+    });
+
+    // Listen for changes
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
+      const u = session?.user ?? null;
+      setSessionUser(u);
+      if ((event === 'SIGNED_IN' || event === 'USER_UPDATED') && u) {
+        await syncProfileFromSupabase(u);
+      }
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  // ── Persist to localStorage and Supabase on every change ──
   const isInitialMount = useRef(true);
   useEffect(() => {
     if (isInitialMount.current) {
@@ -3340,10 +3574,19 @@ export default function App() {
     }
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(perfil));
-    } catch {
+    } catch (error) {
       // ignore quota errors
     }
-  }, [perfil]);
+
+    // Sync to Supabase if logged in
+    if (sessionUser) {
+      const dbData = mapPerfilToDb(perfil);
+      supabase.from('profiles').update(dbData).eq('id', sessionUser.id)
+        .then(({ error }) => {
+          if (error) console.error("Erro ao sincronizar perfil com o Supabase:", error);
+        });
+    }
+  }, [perfil, sessionUser]);
 
   // A11y State
   const [isA11yMenuOpen, setIsA11yMenuOpen] = useState(false);
@@ -3400,6 +3643,8 @@ export default function App() {
         activeTab={activeTab} 
         setActiveTab={setActiveTab} 
         onPassaporteClick={() => setIsPassaporteOpen(true)}
+        sessionUser={sessionUser}
+        perfil={perfil}
       />
 
       <main id="main-content" className="flex-grow">
@@ -3441,6 +3686,18 @@ export default function App() {
         onClose={() => setIsPassaporteOpen(false)} 
         perfil={perfil}
         setPerfil={setPerfil}
+        sessionUser={sessionUser}
+        setIsAuthModalOpen={setIsAuthModalOpen}
+        handleLogout={handleLogout}
+      />
+
+      <AuthModal 
+        isOpen={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
+        onSuccess={() => {
+          setIsAuthModalOpen(false);
+          setIsPassaporteOpen(true);
+        }}
       />
 
       <AnimatePresence>
