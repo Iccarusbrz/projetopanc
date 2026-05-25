@@ -3333,9 +3333,10 @@ const ResourcesModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => v
 // ── Profile mapping and merging helpers for Supabase ──
 const mapDbToPerfil = (dbProfile: any, localPerfil: any, userObj?: any) => {
   if (!dbProfile) return localPerfil;
-  const authName = userObj?.user_metadata?.full_name || '';
+  const dbName = (dbProfile.nome && dbProfile.nome !== 'Explorador PANC' && dbProfile.nome !== 'Meu Passaporte') ? dbProfile.nome : '';
+  const authName = userObj?.user_metadata?.full_name || userObj?.user_metadata?.name || '';
   const localName = (localPerfil.nome && localPerfil.nome !== 'Explorador PANC' && localPerfil.nome !== 'Meu Passaporte') ? localPerfil.nome : '';
-  const finalName = dbProfile.nome || authName || localName || 'Explorador PANC';
+  const finalName = dbName || authName || localName || 'Explorador PANC';
 
   return {
     ...localPerfil,
@@ -3392,8 +3393,10 @@ const mergePlants = (localPlants: any[], remotePlants: any[]) => {
 };
 
 const mergeProfiles = (local: any, remote: any) => {
+  const localName = (local.nome && local.nome !== 'Explorador PANC' && local.nome !== 'Meu Passaporte') ? local.nome : '';
+  const remoteName = (remote.nome && remote.nome !== 'Explorador PANC' && remote.nome !== 'Meu Passaporte') ? remote.nome : '';
   return {
-    nome: remote.nome || local.nome || 'Explorador PANC',
+    nome: remoteName || localName || 'Explorador PANC',
     bairro: remote.bairro || local.bairro || 'Sorocaba',
     whatsapp: remote.whatsapp || local.whatsapp || '',
     bio: remote.bio || local.bio || '',
@@ -3539,10 +3542,12 @@ export default function App() {
         merged = mergeProfiles(currentLocal, mappedRemote);
       } else {
         // If profile doesn't exist in DB yet, create it with local data
+        const authName = userObj.user_metadata?.full_name || userObj.user_metadata?.name || '';
+        const localName = (currentLocal.nome && currentLocal.nome !== 'Explorador PANC' && currentLocal.nome !== 'Meu Passaporte') ? currentLocal.nome : '';
         merged = {
           ...demoPerfil,
           ...currentLocal,
-          nome: userObj.user_metadata?.full_name || currentLocal.nome || 'Explorador PANC',
+          nome: authName || localName || 'Explorador PANC',
           email: userObj.email,
         };
       }
