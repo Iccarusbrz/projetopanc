@@ -1090,7 +1090,7 @@ export const HortaVirtualPlanta: React.FC<HortaPlantaProps> = ({
           </motion.div>
 
           {/* Detailed pot */}
-          <div className="mt-[-6px]">
+          <div className="mt-[-30px]">
             <MiniPot isThirsty={isThirsty} isWatering={isWatering} />
           </div>
         </div>

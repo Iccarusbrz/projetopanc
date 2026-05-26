@@ -767,7 +767,7 @@ const Plant2D = ({ planta, onRegar }: { planta: Planta; onRegar: (id: number) =>
   const swayAmt   = isThirsty ? 11 : 3 + growth * 4;
   const swayDur   = isThirsty ? 1.6 : 3.8 + growth;
   const potBottom = 22;
-  const plantBottom = potBottom + 54;
+  const plantBottom = potBottom + 54 * potScale - 8;
 
   return (
     <div
