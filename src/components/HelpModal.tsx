@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, HelpCircle, BookOpen, ShieldAlert, Database, Leaf, ArrowRight, Lock, Info, ExternalLink, HelpCircle as HelpIcon } from 'lucide-react';
+import { X, HelpCircle, BookOpen, ShieldAlert, Database, Leaf, ArrowRight, Lock, Info, ExternalLink, HelpCircle as HelpIcon, Flame, Wifi, AlertTriangle, Award } from 'lucide-react';
 
 interface HelpModalProps {
   isOpen: boolean;
@@ -78,59 +78,91 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, setActive
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 10 }}
-                  className="space-y-4"
+                  className="space-y-5"
                 >
                   <div>
                     <h3 className="text-lg font-black uppercase text-ink flex items-center gap-2">
                       🌱 O que é o projeto Pancs no Quintal?
                     </h3>
                     <p className="text-xs text-terra-600 font-bold leading-relaxed mt-1">
-                      O projeto é uma plataforma interativa comunitária feita para a região de Sorocaba. Nosso objetivo é difundir o conhecimento sobre **Plantas Alimentícias Não Convencionais (PANCs)** espontâneas que crescem em quintais e calçadas, unindo educação, sustentabilidade e diversão.
+                      O projeto é uma plataforma interativa comunitária voltada à região de Sorocaba. Nosso objetivo é difundir o conhecimento prático e botânico sobre **Plantas Alimentícias Não Convencionais (PANCs)** espontâneas que crescem em quintais e calçadas urbanas, estimulando a alimentação saudável, a biodiversidade local e a conexão social.
                     </p>
                   </div>
 
                   <hr className="border-dashed border-2 border-terra-200" />
 
-                  <div>
-                    <h3 className="text-sm font-black uppercase text-ink mb-2.5">
+                  <div className="space-y-3">
+                    <h3 className="text-sm font-black uppercase text-ink">
                       🗺️ Como funciona as funcionalidades principais?
                     </h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      <div className="p-3 border-2 border-ink bg-white shadow-[2px_2px_0px_rgba(0,0,0,1)]">
-                        <h4 className="font-black text-xs uppercase text-neon-blue flex items-center gap-1.5">
-                          <BookOpen size={14} /> 1. Aprender (Trilhas)
-                        </h4>
-                        <p className="text-[10px] text-terra-500 font-bold leading-snug mt-1">
-                          Navegue pelos módulos interativos para aprender botânica, farmácia de quintal e receitas deliciosas.
-                        </p>
-                      </div>
+                    
+                    <div className="flex flex-col gap-3">
+                      {/* Accordion 1: Aprender */}
+                      <details className="border-2 border-ink bg-white p-3 shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all group open:bg-amber-50">
+                        <summary className="font-black uppercase text-xs flex justify-between items-center cursor-pointer list-none select-none">
+                          <span className="flex items-center gap-2 text-neon-blue"><BookOpen size={16} /> 1. Trilhas de Aprendizado (Aprender)</span>
+                          <span className="transition-transform duration-200 group-open:rotate-180 text-[10px]">▼</span>
+                        </summary>
+                        <div className="text-[11px] text-terra-600 font-bold mt-2 leading-relaxed border-t border-ink/10 pt-2 space-y-1.5">
+                          <p>
+                            Navegue até a aba <strong>Aprender</strong> para encontrar módulos interativos (Introdução, Identificação Botânica, Farmácia de Quintal, Cultivo, Culinária e Empreendedorismo).
+                          </p>
+                          <p>
+                            Cada módulo conta com textos didáticos, vídeos educativos e flashcards. Ao fim de cada módulo, você pode <strong>Responder o Quiz</strong>. Acertar todas as questões (100% de aproveitamento) desbloqueia a medalha de ouro correspondente, concede <strong>+100 XP</strong> e conta pontos para a emissão do seu <strong>Certificado PDF</strong> no Passaporte.
+                          </p>
+                        </div>
+                      </details>
 
-                      <div className="p-3 border-2 border-ink bg-white shadow-[2px_2px_0px_rgba(0,0,0,1)]">
-                        <h4 className="font-black text-xs uppercase text-neon-green flex items-center gap-1.5">
-                          <Leaf size={14} /> 2. Identificar (Selos)
-                        </h4>
-                        <p className="text-[10px] text-terra-500 font-bold leading-snug mt-1">
-                          Consulte fotos e localizações no mapa de Sorocaba. Ao achar e clicar nas plantas, colete selos para seu passaporte.
-                        </p>
-                      </div>
+                      {/* Accordion 2: Plantar */}
+                      <details className="border-2 border-ink bg-white p-3 shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all group open:bg-amber-50">
+                        <summary className="font-black uppercase text-xs flex justify-between items-center cursor-pointer list-none select-none">
+                          <span className="flex items-center gap-2 text-orange-600"><Leaf size={16} /> 2. Cultivo Digital (Plantar)</span>
+                          <span className="transition-transform duration-200 group-open:rotate-180 text-[10px]">▼</span>
+                        </summary>
+                        <div className="text-[11px] text-terra-600 font-bold mt-2 leading-relaxed border-t border-ink/10 pt-2 space-y-1.5">
+                          <p>
+                            Na aba <strong>Plantar</strong>, você cuida de um quintal virtual. Comece selecionando vasos vazios e plantando sementes de espécies comuns da região (como Beldroega, Ora-pro-nóbis ou Serralha).
+                          </p>
+                          <p>
+                            <strong>Regue suas plantas diariamente</strong>. Se a terra secar por mais de 24 horas, o crescimento da planta estagna. Quando a barra de maturação estiver cheia, você poderá realizar a colheita para ganhar XP bônus, sementes raras e selos especiais de conquistas hortícolas.
+                          </p>
+                        </div>
+                      </details>
 
-                      <div className="p-3 border-2 border-ink bg-white shadow-[2px_2px_0px_rgba(0,0,0,1)]">
-                        <h4 className="font-black text-xs uppercase text-orange-500 flex items-center gap-1.5">
-                          <ArrowRight size={14} /> 3. Plantar (Jardim)
-                        </h4>
-                        <p className="text-[10px] text-terra-500 font-bold leading-snug mt-1">
-                          Cultive sementes e cuide das suas plantas virtuais no seu quintal digital. Regue diariamente para fazê-las crescer!
-                        </p>
-                      </div>
+                      {/* Accordion 3: Identificar */}
+                      <details className="border-2 border-ink bg-white p-3 shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all group open:bg-amber-50">
+                        <summary className="font-black uppercase text-xs flex justify-between items-center cursor-pointer list-none select-none">
+                          <span className="flex items-center gap-2 text-emerald-600"><HelpCircle size={16} /> 3. Identificador de Câmera & Mapa</span>
+                          <span className="transition-transform duration-200 group-open:rotate-180 text-[10px]">▼</span>
+                        </summary>
+                        <div className="text-[11px] text-terra-600 font-bold mt-2 leading-relaxed border-t border-ink/10 pt-2 space-y-1.5">
+                          <p>
+                            Encontrou uma folha suspeita na calçada ou no jardim? Vá até a aba <strong>Identificar</strong> e use a câmera do seu celular para capturar uma foto. O identificador analisará as características visuais da planta e trará a provável espécie correspondente em nosso banco de dados.
+                          </p>
+                          <p>
+                            No mapa, explore as 5 regiões de Sorocaba para coletar selos locais. Cada região explorada concede <strong>+40 XP</strong> para o seu passaporte, ajudando você a preencher seu álbum de figurinhas comunitário.
+                          </p>
+                        </div>
+                      </details>
 
-                      <div className="p-3 border-2 border-ink bg-white shadow-[2px_2px_0px_rgba(0,0,0,1)]">
-                        <h4 className="font-black text-xs uppercase text-amber-500 flex items-center gap-1.5">
-                          <Lock size={14} /> 4. Passaporte (Gamificação)
-                        </h4>
-                        <p className="text-[10px] text-terra-500 font-bold leading-snug mt-1">
-                          Ganhe XP completando tarefas, suba do nível Semente ao nível Árvore Ancestral e resgate e-books e PDFs de certificado.
-                        </p>
-                      </div>
+                      {/* Accordion 4: Figurinhas */}
+                      <details className="border-2 border-ink bg-white p-3 shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all group open:bg-amber-50">
+                        <summary className="font-black uppercase text-xs flex justify-between items-center cursor-pointer list-none select-none">
+                          <span className="flex items-center gap-2 text-purple-600"><Award size={16} /> 4. Álbum de Figurinhas & Raridades</span>
+                          <span className="transition-transform duration-200 group-open:rotate-180 text-[10px]">▼</span>
+                        </summary>
+                        <div className="text-[11px] text-terra-600 font-bold mt-2 leading-relaxed border-t border-ink/10 pt-2 space-y-1.5">
+                          <p>
+                            Os selos que você coleta no mapa e no catálogo de PANCs possuem 4 categorias de raridade baseadas na abundância real na flora de Sorocaba:
+                          </p>
+                          <ul className="list-disc list-inside space-y-1 pl-1">
+                            <li>🟢 <strong>Comum:</strong> Plantas facilmente encontradas em calçadas e terrenos (ex: Beldroega, Caruru, Serralha).</li>
+                            <li>🔵 <strong>Raro:</strong> Exigem solos específicos ou cultivo intencional (ex: Azedinha, Ora-pro-nóbis, Peixinho-da-horta).</li>
+                            <li>🟡 <strong>Épico:</strong> Plantas de ocorrência incomum, localizadas em matas ciliares ou parques preservados.</li>
+                            <li>🔴 <strong>Lendário:</strong> PANCs extremamente raras com pouquíssimos registros mapeados na cidade.</li>
+                          </ul>
+                        </div>
+                      </details>
                     </div>
                   </div>
 
@@ -139,12 +171,12 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, setActive
                   <div className="bg-amber-50 border-2 border-ink p-3 flex items-start gap-3">
                     <Info size={20} className="text-amber-500 shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="font-black text-xs uppercase text-ink">Pontuação & XP:</h4>
+                      <h4 className="font-black text-xs uppercase text-ink">Resumo de Ganhos de XP:</h4>
                       <ul className="text-[10px] text-terra-600 font-bold mt-1 space-y-1 list-disc list-inside">
-                        <li><strong>Quiz com 100%:</strong> +100 XP</li>
-                        <li><strong>Descobrir PANC no mapa:</strong> +15 XP</li>
-                        <li><strong>Baixar livro de receitas:</strong> +25 XP</li>
-                        <li><strong>Visitar regiões no mapa:</strong> +40 XP</li>
+                        <li><strong>Completar Quiz com 100% (Gabaritar):</strong> +100 XP</li>
+                        <li><strong>Descobrir PANC no catálogo/mapa:</strong> +15 XP</li>
+                        <li><strong>Baixar PDF de e-book de receitas:</strong> +25 XP</li>
+                        <li><strong>Explorar uma nova região no mapa de Sorocaba:</strong> +40 XP</li>
                       </ul>
                     </div>
                   </div>
@@ -164,46 +196,90 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, setActive
                     <div>
                       <h3 className="font-black text-sm uppercase text-red-800">ATENÇÃO CRÍTICA PARA CONSUMO SEGURO</h3>
                       <p className="text-xs text-red-700 font-bold leading-relaxed mt-1">
-                        Embora as PANCs sejam excelentes aliadas na nutrição e gastronomia, o consumo sem cuidados básicos pode ser altamente perigoso devido a toxinas naturais ou confusão com espécies venenosas.
+                        Embora as PANCs sejam excelentes e ricas fontes de nutrientes, o consumo sem a identificação botânica exata ou preparo incorreto pode acarretar em intoxicação alimentar grave devido a toxinas naturais ou confusão com plantas venenosas.
                       </p>
                     </div>
                   </div>
 
                   <div className="space-y-3">
-                    <h4 className="font-black text-xs uppercase text-ink border-b-2 border-ink pb-1">Três Regras de Ouro do Consumidor PANC:</h4>
+                    <h4 className="font-black text-xs uppercase text-ink border-b-2 border-ink pb-1">Segurança Avançada e Boas Práticas:</h4>
                     
-                    <div className="flex gap-3 items-start">
-                      <div className="w-6 h-6 border-2 border-ink bg-ink text-white rounded-full flex items-center justify-center text-xs font-black shrink-0">1</div>
-                      <div>
-                        <h5 className="font-black text-xs uppercase text-ink">Identificação 100% Correta</h5>
-                        <p className="text-[10px] text-terra-500 font-bold mt-0.5 leading-relaxed">
-                          Compare as folhas, caules, flores, frutos e raízes com o nosso catálogo de fotos detalhadas. Nunca consuma plantas se tiver qualquer dúvida ou se parecerem levemente diferentes.
-                        </p>
-                      </div>
-                    </div>
+                    <div className="space-y-3">
+                      {/* Lookalikes detail */}
+                      <details className="border-2 border-ink bg-white p-3 shadow-[2px_2px_0px_rgba(0,0,0,1)] transition-all group open:bg-red-50/50">
+                        <summary className="font-black uppercase text-xs flex justify-between items-center cursor-pointer list-none select-none">
+                          <span className="flex items-center gap-2 text-red-600"><AlertTriangle size={15} /> ⚠️ Cuidado com Plantas Gêmeas (Lookalikes)</span>
+                          <span className="transition-transform duration-200 group-open:rotate-180 text-[10px]">▼</span>
+                        </summary>
+                        <div className="text-[11px] text-terra-600 font-bold mt-2 leading-relaxed border-t border-ink/10 pt-2 space-y-2">
+                          <p>
+                            <strong>Taioba Mansa (Comestível) vs. Taioba Brava / Alocasia / Inhame-bravo (Tóxicos):</strong>
+                          </p>
+                          <ul className="list-disc list-inside space-y-1 pl-1">
+                            <li><strong>Taioba Mansa:</strong> A junção do pecíolo (o "cabo") com a folha fica exatamente no início do recorte do formato de coração (a fenda vai até o cabo). A folha é verde fosca e as bordas possuem uma linha contornando todo o limite da folha.</li>
+                            <li><strong>Taioba Brava:</strong> A fenda traseira da folha não chega até o cabo (o pecíolo se insere ligeiramente abaixo da fenda). Suas folhas costumam ser mais escuras ou brilhantes, e as nervuras podem apresentar tons arroxeados. A ingestão causa asfixia imediata e queimação severa devido aos cristais pontiagudos de oxalato de cálcio.</li>
+                          </ul>
+                          <p>
+                            <strong>Beldroega Comum (Comestível) vs. Beldroeguinha-venenosa (Euphorbia prostrata):</strong>
+                          </p>
+                          <ul className="list-disc list-inside space-y-1 pl-1">
+                            <li><strong>Beldroega:</strong> Possui folhas bem gordinhas, suculentas e caule liso avermelhado. Não solta nenhum líquido leitoso ao quebrar.</li>
+                            <li><strong>Beldroeguinha-venenosa:</strong> Cresce rasteira, mas ao quebrar o caule, <strong>solta um látex (leite) branco</strong> pegajoso altamente tóxico e cáustico. <em>Regra de ouro: soltou leite ao partir o caule e não é dente-de-leão conhecido? NÃO consuma de forma alguma!</em></li>
+                          </ul>
+                        </div>
+                      </details>
 
-                    <div className="flex gap-3 items-start">
-                      <div className="w-6 h-6 border-2 border-ink bg-ink text-white rounded-full flex items-center justify-center text-xs font-black shrink-0">2</div>
-                      <div>
-                        <h5 className="font-black text-xs uppercase text-ink">Origem e Higiene do Local</h5>
-                        <p className="text-[10px] text-terra-500 font-bold mt-0.5 leading-relaxed">
-                          Evite coletar plantas que cresçam próximas a vias com tráfego intenso de carros (absorvem metais pesados), em calçadas expostas a urina de animais, ou locais que usam agrotóxicos.
-                        </p>
-                      </div>
-                    </div>
+                      {/* Preparation detail */}
+                      <details className="border-2 border-ink bg-white p-3 shadow-[2px_2px_0px_rgba(0,0,0,1)] transition-all group open:bg-amber-50">
+                        <summary className="font-black uppercase text-xs flex justify-between items-center cursor-pointer list-none select-none">
+                          <span className="flex items-center gap-2 text-amber-600"><Flame size={15} /> 🔥 Técnicas Necessárias de Preparo</span>
+                          <span className="transition-transform duration-200 group-open:rotate-180 text-[10px]">▼</span>
+                        </summary>
+                        <div className="text-[11px] text-terra-600 font-bold mt-2 leading-relaxed border-t border-ink/10 pt-2 space-y-2">
+                          <p>
+                            O preparo culinário é o responsável direto por inativar fatores antinutricionais de muitas espécies:
+                          </p>
+                          <ul className="list-disc list-inside space-y-1.5 pl-1">
+                            <li><strong>Cozimento Prolongado (Fervura):</strong> Folhas com alta concentração de oxalatos de cálcio solúveis (como Taioba, Caruru e Ora-pro-nóbis de folhas velhas/grandes) <strong>devem ser fervidas em água por 5 a 10 minutos</strong>, descartando-se a água do cozimento antes de refogar ou preparar tortas. Nunca as consuma cruas!</li>
+                            <li><strong>Branqueamento (Choque Térmico):</strong> Ideal para folhas macias como Azedinha ou Beldroega para manter a cor viva e reduzir levemente a acidez. Mergulhe em água fervente por 1 minuto e, em seguida, transfira imediatamente para um banho de água com gelo.</li>
+                            <li><strong>Consumo In Natura (Cruas):</strong> Apenas espécies garantidas como seguras para consumo cru e colhidas em locais limpos devem ser ingeridas sem cozimento (ex: flores de Capuchinha, folhas de Azedinha jovem, folhas de Beldroega). Deixe de molho em água clorada por 15 minutos e enxágue bem.</li>
+                          </ul>
+                        </div>
+                      </details>
 
-                    <div className="flex gap-3 items-start">
-                      <div className="w-6 h-6 border-2 border-ink bg-ink text-white rounded-full flex items-center justify-center text-xs font-black shrink-0">3</div>
-                      <div>
-                        <h5 className="font-black text-xs uppercase text-ink">Preparo e Moderação</h5>
-                        <p className="text-[10px] text-terra-500 font-bold mt-0.5 leading-relaxed">
-                          Algumas plantas (como taioba e azedinha) contêm oxalato de cálcio e precisam ser cozidas ou branqueadas antes de ingerir para evitar irritação na garganta e rins. Sempre verifique o modo de preparo recomendado.
-                        </p>
-                      </div>
+                      {/* Location safety detail */}
+                      <details className="border-2 border-ink bg-white p-3 shadow-[2px_2px_0px_rgba(0,0,0,1)] transition-all group open:bg-amber-50">
+                        <summary className="font-black uppercase text-xs flex justify-between items-center cursor-pointer list-none select-none">
+                          <span className="flex items-center gap-2 text-ink"><Info size={15} /> 📍 Cuidados com a Higiene e Poluição do Local</span>
+                          <span className="transition-transform duration-200 group-open:rotate-180 text-[10px]">▼</span>
+                        </summary>
+                        <div className="text-[11px] text-terra-600 font-bold mt-2 leading-relaxed border-t border-ink/10 pt-2 space-y-1.5">
+                          <p>
+                            Plantas de calçada absorvem contaminantes do solo e do ar. Evite coletar em:
+                          </p>
+                          <ul className="list-disc list-inside space-y-1 pl-1">
+                            <li>Margens de avenidas movimentadas (absorção de metais pesados emitidos pelo escapamento de automóveis).</li>
+                            <li>Calçadas baixas de ruas residenciais (exposição constante a fezes e urina de cães e gatos).</li>
+                            <li>Bordas de lavouras ou áreas verdes urbanas tratadas com herbicidas ou pesticidas químicos.</li>
+                          </ul>
+                          <p>
+                            Dê preferência a plantas que crescem espontaneamente em vasos controlados, quintais internos ou canteiros elevados e protegidos.
+                          </p>
+                        </div>
+                      </details>
                     </div>
                   </div>
 
                   <hr className="border-dashed border-2 border-terra-200" />
+
+                  <div className="bg-red-50 border-2 border-ink p-3 text-[10px] font-black text-red-950 uppercase flex flex-col gap-2">
+                    <span className="flex items-center gap-1.5"><ShieldAlert size={16} className="text-red-600" /> SOS e Canais de Emergência Toxicológica (Sorocaba):</span>
+                    <ul className="list-none space-y-1 pl-1 text-[9px] font-bold text-red-800 normal-case">
+                      <li>• <strong>SAMU Estadual:</strong> Ligue 192 (Para casos de asfixia, inchaço na boca ou reações alérgicas severas imediatas).</li>
+                      <li>• <strong>CEATOX (Centro de Assistência Toxicológica):</strong> Ligue 0800-722-6001 (Canal nacional gratuito para orientação de primeiros socorros em envenenamentos por plantas).</li>
+                      <li>• <strong>Dica de Ouro:</strong> Colete uma folha ou fotografe detalhadamente a planta que foi ingerida para mostrar à equipe médica. Isso agiliza o diagnóstico do tratamento adequado!</li>
+                    </ul>
+                  </div>
 
                   <div className="flex flex-col sm:flex-row gap-3 pt-2">
                     <button
@@ -228,32 +304,82 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, setActive
                   className="space-y-4"
                 >
                   <div className="space-y-3">
-                    <div className="p-3 border-2 border-ink bg-white">
-                      <h4 className="font-black text-xs uppercase text-ink flex items-center gap-1.5">
-                        <Lock size={14} className="text-neon-blue" /> Como meus dados estão protegidos?
-                      </h4>
-                      <p className="text-[10px] text-terra-500 font-bold mt-1 leading-relaxed">
-                        Toda a infraestrutura de login e cadastro do site é controlada pelo **Supabase Auth**. Suas credenciais (email e senha) são protegidas e criptografadas em servidores seguros na nuvem. Dados opcionais de cadastro (Bairro e WhatsApp) servem apenas para permitir a troca comunitária de mudas em Sorocaba.
-                      </p>
-                    </div>
+                    {/* FAQ 1 */}
+                    <details className="border-2 border-ink bg-white p-3 shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all group open:bg-amber-50">
+                      <summary className="font-black uppercase text-xs flex justify-between items-center cursor-pointer list-none select-none">
+                        <span className="flex items-center gap-2 text-neon-blue"><Lock size={15} /> Como meus dados estão protegidos no site?</span>
+                        <span className="transition-transform duration-200 group-open:rotate-180 text-[10px]">▼</span>
+                      </summary>
+                      <div className="text-[11px] text-terra-600 font-bold mt-2 leading-relaxed border-t border-ink/10 pt-2 space-y-1.5">
+                        <p>
+                          Toda a infraestrutura de login, cadastro e alteração de senha do Passaporte é gerida de forma isolada pelo **Supabase Auth**. Suas credenciais de acesso são criptografadas nos servidores seguros do Supabase.
+                        </p>
+                        <p>
+                          Os dados opcionais preenchidos em seu passaporte (como WhatsApp e Bairro) servem apenas para viabilizar trocas comunitárias de sementes e mapear quais regiões de Sorocaba contam com mais engajamento. Suas informações nunca são comercializadas ou compartilhadas com terceiros.
+                        </p>
+                      </div>
+                    </details>
 
-                    <div className="p-3 border-2 border-ink bg-white">
-                      <h4 className="font-black text-xs uppercase text-ink flex items-center gap-1.5">
-                        <Database size={14} className="text-neon-green" /> Meu progresso local será perdido se eu me cadastrar?
-                      </h4>
-                      <p className="text-[10px] text-terra-500 font-bold mt-1 leading-relaxed">
-                        Não! Desenvolvemos um sistema inteligente de mesclagem (merge). Quando você se cadastra ou faz login, o sistema lê seu progresso acumulado como visitante no navegador (XP, selos, quizzes e plantas) e funde tudo com sua conta de nuvem de forma transparente.
-                      </p>
-                    </div>
+                    {/* FAQ 2 */}
+                    <details className="border-2 border-ink bg-white p-3 shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all group open:bg-amber-50">
+                      <summary className="font-black uppercase text-xs flex justify-between items-center cursor-pointer list-none select-none">
+                        <span className="flex items-center gap-2 text-neon-green"><Database size={15} /> Meu progresso de visitante é perdido ao criar conta?</span>
+                        <span className="transition-transform duration-200 group-open:rotate-180 text-[10px]">▼</span>
+                      </summary>
+                      <div className="text-[11px] text-terra-600 font-bold mt-2 leading-relaxed border-t border-ink/10 pt-2 space-y-1.5">
+                        <p>
+                          Não! Desenvolvemos um algoritmo de mesclagem (merge) inteligente.
+                        </p>
+                        <p>
+                          Ao se cadastrar ou efetuar login em um aparelho, o sistema varre seu cache local (LocalStorage) e transfere os XP acumulados, as plantas do jardim virtual, as receitas salvas e os selos obtidos para sua nova conta na nuvem automaticamente. Você mantém seu progresso intacto.
+                        </p>
+                      </div>
+                    </details>
 
-                    <div className="p-3 border-2 border-ink bg-white">
-                      <h4 className="font-black text-xs uppercase text-ink flex items-center gap-1.5">
-                        <HelpCircle size={14} className="text-amber-500" /> Como posso obter ajuda comunitária para identificar uma PANC?
-                      </h4>
-                      <p className="text-[10px] text-terra-500 font-bold mt-1 leading-relaxed">
-                        Você pode navegar até a aba **Segurança & S.O.S** onde disponibilizamos contatos e canais comunitários em Sorocaba, incluindo especialistas que auxiliam na confirmação e identificação botânica das espécies.
-                      </p>
-                    </div>
+                    {/* FAQ 3 */}
+                    <details className="border-2 border-ink bg-white p-3 shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all group open:bg-amber-50">
+                      <summary className="font-black uppercase text-xs flex justify-between items-center cursor-pointer list-none select-none">
+                        <span className="flex items-center gap-2 text-orange-600"><Wifi size={15} /> O site funciona sem internet (Modo Offline PWA)?</span>
+                        <span className="transition-transform duration-200 group-open:rotate-180 text-[10px]">▼</span>
+                      </summary>
+                      <div className="text-[11px] text-terra-600 font-bold mt-2 leading-relaxed border-t border-ink/10 pt-2 space-y-1.5">
+                        <p>
+                          Sim! O site foi construído com tecnologia **PWA (Progressive Web App)**. 
+                        </p>
+                        <p>
+                          Após acessá-lo conectado à internet pela primeira vez, os principais módulos da trilha de aprendizado, catálogo botânico de PANCs e códigos básicos de segurança são baixados no armazenamento interno do seu aparelho. Você pode abrir o site e ler o conteúdo informativo tranquilamente mesmo se estiver no meio de um quintal sem sinal de rede ou Wi-Fi.
+                        </p>
+                      </div>
+                    </details>
+
+                    {/* FAQ 4 */}
+                    <details className="border-2 border-ink bg-white p-3 shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all group open:bg-amber-50">
+                      <summary className="font-black uppercase text-xs flex justify-between items-center cursor-pointer list-none select-none">
+                        <span className="flex items-center gap-2 text-ink"><ExternalLink size={15} /> Esqueci minha senha ou preciso usá-la em dois aparelhos?</span>
+                        <span className="transition-transform duration-200 group-open:rotate-180 text-[10px]">▼</span>
+                      </summary>
+                      <div className="text-[11px] text-terra-600 font-bold mt-2 leading-relaxed border-t border-ink/10 pt-2 space-y-1.5">
+                        <p>
+                          <strong>Múltiplos Aparelhos:</strong> Sim! Ao se cadastrar, você pode efetuar login com o mesmo e-mail e senha no celular e no computador. Suas plantas e XP serão sincronizados e atualizados em tempo real nos dois dispositivos.
+                        </p>
+                        <p>
+                          <strong>Esqueci minha senha:</strong> Na tela de login do Passaporte, você pode solicitar a redefinição de credenciais. O Supabase enviará um link seguro para o seu e-mail para cadastrar uma nova senha.
+                        </p>
+                      </div>
+                    </details>
+
+                    {/* FAQ 5 */}
+                    <details className="border-2 border-ink bg-white p-3 shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all group open:bg-amber-50">
+                      <summary className="font-black uppercase text-xs flex justify-between items-center cursor-pointer list-none select-none">
+                        <span className="flex items-center gap-2 text-purple-600"><Info size={15} /> O site é gratuito? Quem desenvolveu?</span>
+                        <span className="transition-transform duration-200 group-open:rotate-180 text-[10px]">▼</span>
+                      </summary>
+                      <div className="text-[11px] text-terra-600 font-bold mt-2 leading-relaxed border-t border-ink/10 pt-2 space-y-1.5">
+                        <p>
+                          Sim! Esta plataforma é 100% gratuita, livre de qualquer tipo de publicidade e possui código fonte aberto. Ela foi criada como um projeto comunitário voltado à educação socioambiental e segurança alimentar na região de Sorocaba, fornecendo conhecimento livre e acessível para todos os moradores.
+                        </p>
+                      </div>
+                    </details>
                   </div>
                 </motion.div>
               )}
