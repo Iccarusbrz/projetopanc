@@ -1573,6 +1573,75 @@ export const PANCS_CATALOGO = [
   }
 ];
 
+// ─── PLANT GROWTH TIMINGS ─────────────────────────────────────────────────────
+// Defines species-specific germination days, total growth cycle, and weekly watering needs
+
+export interface PlantTiming {
+  germinacaoDias: number;    // days in seed stage before sprouting
+  cicloTotalDias: number;    // total days from planting to full maturity
+  regaSemanal: number;       // ideal waterings per week
+}
+
+export const PLANT_TIMINGS: Record<string, PlantTiming> = {
+  'beldroega':       { germinacaoDias: 3,  cicloTotalDias: 25,  regaSemanal: 1 },
+  'portulaca':       { germinacaoDias: 3,  cicloTotalDias: 25,  regaSemanal: 1 },
+  'caruru':          { germinacaoDias: 5,  cicloTotalDias: 30,  regaSemanal: 1 },
+  'dente-de-leao':   { germinacaoDias: 5,  cicloTotalDias: 35,  regaSemanal: 1 },
+  'trapoeraba':      { germinacaoDias: 5,  cicloTotalDias: 40,  regaSemanal: 3 },
+  'major-gomes':     { germinacaoDias: 5,  cicloTotalDias: 45,  regaSemanal: 2 },
+  'serralha':        { germinacaoDias: 7,  cicloTotalDias: 35,  regaSemanal: 2 },
+  'almeirao-roxo':   { germinacaoDias: 7,  cicloTotalDias: 40,  regaSemanal: 2 },
+  'begonia':         { germinacaoDias: 7,  cicloTotalDias: 45,  regaSemanal: 2 },
+  'beijinho':        { germinacaoDias: 7,  cicloTotalDias: 45,  regaSemanal: 3 },
+  'capuchinha':      { germinacaoDias: 7,  cicloTotalDias: 55,  regaSemanal: 2 },
+  'maxixe':          { germinacaoDias: 7,  cicloTotalDias: 45,  regaSemanal: 2 },
+  'azedinha':        { germinacaoDias: 7,  cicloTotalDias: 50,  regaSemanal: 3 },
+  'physalis':        { germinacaoDias: 10, cicloTotalDias: 55,  regaSemanal: 2 },
+  'peixinho':        { germinacaoDias: 10, cicloTotalDias: 50,  regaSemanal: 2 },
+  'bertalha':        { germinacaoDias: 10, cicloTotalDias: 55,  regaSemanal: 3 },
+  'jambu':           { germinacaoDias: 10, cicloTotalDias: 60,  regaSemanal: 3 },
+  'vinagreira':      { germinacaoDias: 10, cicloTotalDias: 70,  regaSemanal: 1 },
+  'chuchu-de-vento': { germinacaoDias: 10, cicloTotalDias: 60,  regaSemanal: 3 },
+  'guaco':           { germinacaoDias: 10, cicloTotalDias: 60,  regaSemanal: 2 },
+  'ora-pro-nobis':   { germinacaoDias: 14, cicloTotalDias: 75,  regaSemanal: 1 },
+  'taioba':          { germinacaoDias: 14, cicloTotalDias: 90,  regaSemanal: 3 },
+  'capeba':          { germinacaoDias: 14, cicloTotalDias: 75,  regaSemanal: 3 },
+  'lirio-amarelo':   { germinacaoDias: 14, cicloTotalDias: 80,  regaSemanal: 2 },
+  'palma':           { germinacaoDias: 14, cicloTotalDias: 80,  regaSemanal: 1 },
+  'mandioca-mansa':  { germinacaoDias: 14, cicloTotalDias: 90,  regaSemanal: 1 },
+  'cubiu':           { germinacaoDias: 14, cicloTotalDias: 90,  regaSemanal: 3 },
+  'assa-peixe':      { germinacaoDias: 14, cicloTotalDias: 80,  regaSemanal: 1 },
+  'pixirica':        { germinacaoDias: 21, cicloTotalDias: 90,  regaSemanal: 3 },
+  'aria':            { germinacaoDias: 21, cicloTotalDias: 90,  regaSemanal: 3 },
+  'gueroba':         { germinacaoDias: 21, cicloTotalDias: 90,  regaSemanal: 1 },
+};
+
+export const DEFAULT_TIMING: PlantTiming = { germinacaoDias: 7, cicloTotalDias: 45, regaSemanal: 2 };
+
+// Calculates growth % for a plant based on species timing, watering history, and synergy
+export function calcularGrowth(
+  diasPlantio: number,
+  regasCount: number | undefined,
+  pancId: string,
+  sinergiaAtiva?: boolean
+): number {
+  const timing = PLANT_TIMINGS[pancId] ?? DEFAULT_TIMING;
+
+  // 1. Base temporal growth (0 to 100)
+  const crescTemporal = Math.min(100, (diasPlantio / timing.cicloTotalDias) * 100);
+
+  // 2. Watering factor (0.15 to 1.0) — never fully zero so plant shows SOME progress
+  const regasEsperadas = Math.max(1, (diasPlantio / 7) * timing.regaSemanal);
+  const regasFeitas = regasCount ?? Math.max(1, Math.floor(diasPlantio / (7 / timing.regaSemanal)));
+  const fatorRega = Math.min(1.0, Math.max(0.15, regasFeitas / regasEsperadas));
+
+  // 3. Synergy bonus (+15%)
+  const fatorSinergia = sinergiaAtiva ? 1.15 : 1.0;
+
+  // 4. Final result clamped 0-100
+  return Math.min(100, Math.max(0, crescTemporal * fatorRega * fatorSinergia));
+}
+
 export const PANC_DO_MES = {
   nome: 'Ora-pro-nóbis',
   titulo: 'A Carne dos Pobres',

@@ -1247,6 +1247,7 @@ const PlantarPage = ({ perfil, setPerfil, discoverPanc }: any) => {
         dataPlantio: new Date().toISOString().split('T')[0],
         dataUltimaRega: new Date().toISOString().split('T')[0],
         frequenciaRega: panc.rega || 2,
+        regasCount: 1,
       };
       setPerfil({...perfil, plantas: [...(perfil.plantas || []), novaPlanta], xp: (perfil.xp || 0) + 10 });
       try { playSFX('stamp'); } catch(e){}
@@ -1260,7 +1261,7 @@ const PlantarPage = ({ perfil, setPerfil, discoverPanc }: any) => {
   const handleRegarPlanta = (id: number) => {
     const pt = (perfil.plantas || []).find((p:any) => p.id === id);
     const xpGain = pt?.sinergiaAtiva ? 10 : 5;
-    const newPlantas = (perfil.plantas || []).map((p: any) => p.id === id ? { ...p, dataUltimaRega: new Date().toISOString().split('T')[0] } : p);
+    const newPlantas = (perfil.plantas || []).map((p: any) => p.id === id ? { ...p, dataUltimaRega: new Date().toISOString().split('T')[0], regasCount: (p.regasCount || 0) + 1 } : p);
     setPerfil({ ...perfil, plantas: newPlantas, xp: (perfil.xp || 0) + xpGain });
     try { playSFX('mission'); } catch(e){}
   };

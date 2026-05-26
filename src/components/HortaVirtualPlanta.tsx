@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Trash2, Droplets, Plus, Star, Camera, Sprout } from 'lucide-react';
+import { calcularGrowth } from '../constants';
 
 export interface Planta {
   id: number;
@@ -16,6 +17,7 @@ export interface Planta {
   companheiraId?: string;
   companheiraNome?: string;
   sinergiaAtiva?: boolean;
+  regasCount?: number;
 }
 
 interface HortaPlantaProps {
@@ -710,17 +712,64 @@ const PancPlantSprite = ({ pancId, growth, isThirsty }: { pancId: string; growth
   const leafColor = isThirsty ? '#aed581' : '#4caf50';
   const leafLight = isThirsty ? '#d4e157' : '#81c784';
 
+  // ── SEED STAGE (0-10%): just soil with a tiny seed cracking open ──
+  if (growth < 10) {
+    return (
+      <svg viewBox="0 0 60 50" width="60" height="50">
+        <defs>
+          <linearGradient id="seedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#8d6e63" />
+            <stop offset="100%" stopColor="#5d4037" />
+          </linearGradient>
+        </defs>
+        {/* seed body */}
+        <motion.g
+          style={{ transformOrigin: '30px 34px' }}
+          animate={{ y: [0, -2, 0], rotate: [-3, 3, -3] }}
+          transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <ellipse cx="30" cy="34" rx="6" ry="4.5" fill="url(#seedGrad)" stroke="#3e2723" strokeWidth="1.5" />
+          {/* crack line */}
+          <motion.path
+            d="M 28 32 Q 30 30 32 32"
+            stroke="#a5d6a7"
+            strokeWidth="1.2"
+            fill="none"
+            strokeLinecap="round"
+            animate={{ opacity: [0.3, 1, 0.3] }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+          />
+          {/* tiny green nub emerging */}
+          <motion.path
+            d="M 30 30 Q 29 26 30 24"
+            stroke="#66bb6a"
+            strokeWidth="2"
+            fill="none"
+            strokeLinecap="round"
+            animate={{ pathLength: [0.2, 1, 0.2], opacity: [0.4, 1, 0.4] }}
+            transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        </motion.g>
+        {/* soil particles */}
+        <circle cx="22" cy="40" r="2" fill="#4e342e" opacity="0.5" />
+        <circle cx="38" cy="42" r="1.5" fill="#5d4037" opacity="0.4" />
+        <circle cx="30" cy="44" r="1.8" fill="#4e342e" opacity="0.3" />
+      </svg>
+    );
+  }
+
+  // ── SPROUT STAGE (10-25%): cotyledons emerging ──
   if (growth < 25) {
     let seedlingLeafColor = leafColor;
     let seedlingLeafLight = leafLight;
     if (pancId === 'begonia') {
-      seedlingLeafColor = '#880e4f'; // reddish-purple begonia
+      seedlingLeafColor = '#880e4f';
       seedlingLeafLight = '#d81b60';
     } else if (pancId === 'peixinho') {
-      seedlingLeafColor = '#b0bec5'; // silver-green peixinho
+      seedlingLeafColor = '#b0bec5';
       seedlingLeafLight = '#eceff1';
     } else if (pancId === 'taioba') {
-      seedlingLeafColor = '#2e7d32'; // deep green taioba
+      seedlingLeafColor = '#2e7d32';
       seedlingLeafLight = '#4caf50';
     }
 
@@ -944,7 +993,7 @@ export const HortaVirtualPlanta: React.FC<HortaPlantaProps> = ({
     : planta.frequenciaRega || 1;
 
   const isThirsty = diasDesdeRega >= freq;
-  const growth = Math.min(100, (diasPlantio / 30) * 100);
+  const growth = calcularGrowth(diasPlantio, planta.regasCount, planta.pancId, planta.sinergiaAtiva);
   const hydration = Math.max(0, Math.min(100, 100 - (diasDesdeRega / freq) * 100));
 
   const handleWater = () => {

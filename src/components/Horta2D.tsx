@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Info, Droplets, Star } from 'lucide-react';
 import { Planta } from './HortaVirtualPlanta';
+import { calcularGrowth } from '../constants';
 
 interface Horta2DProps {
   plantas: Planta[];
@@ -126,6 +127,48 @@ const PotSVG = ({
 );
 
 // ─── Plant Sprites ─────────────────────────────────────────────────────────────
+
+// Stage 0 — Seed: a seed cracking open in the soil
+const SeedSprite = ({ isThirsty }: { isThirsty: boolean }) => {
+  const seedColor = isThirsty ? '#a1887f' : '#8d6e63';
+  return (
+    <svg viewBox="0 0 60 50" width="48" height="40">
+      <defs>
+        <linearGradient id="h2dSeedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor={seedColor} />
+          <stop offset="100%" stopColor="#5d4037" />
+        </linearGradient>
+      </defs>
+      <motion.g
+        style={{ transformOrigin: '30px 34px' }}
+        animate={{ y: [0, -1.5, 0], rotate: [-2, 2, -2] }}
+        transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
+      >
+        <ellipse cx="30" cy="34" rx="5.5" ry="4" fill="url(#h2dSeedGrad)" stroke="#3e2723" strokeWidth="1.3" />
+        <motion.path
+          d="M 28 32 Q 30 30 32 32"
+          stroke="#a5d6a7"
+          strokeWidth="1"
+          fill="none"
+          strokeLinecap="round"
+          animate={{ opacity: [0.3, 1, 0.3] }}
+          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        <motion.path
+          d="M 30 31 Q 29 27 30 25"
+          stroke="#66bb6a"
+          strokeWidth="1.8"
+          fill="none"
+          strokeLinecap="round"
+          animate={{ pathLength: [0.2, 0.9, 0.2], opacity: [0.4, 1, 0.4] }}
+          transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+        />
+      </motion.g>
+      <circle cx="22" cy="40" r="1.8" fill="#4e342e" opacity="0.45" />
+      <circle cx="38" cy="41" r="1.3" fill="#5d4037" opacity="0.35" />
+    </svg>
+  );
+};
 
 // Stage 1 — Seedling: two cotyledon leaves + apical bud
 const SeedlingSprite = ({ isThirsty }: { isThirsty: boolean }) => {
@@ -734,7 +777,8 @@ const Plant2D = ({ planta, onRegar }: { planta: Planta; onRegar: (id: number) =>
 
   const hoje    = new Date(); hoje.setHours(0, 0, 0, 0);
   const plantio = new Date(planta.dataPlantio + 'T00:00:00');
-  const growth  = Math.min(1, Math.floor(Math.abs(hoje.getTime() - plantio.getTime()) / 86400000) / 30);
+  const diasPlantio = Math.floor(Math.abs(hoje.getTime() - plantio.getTime()) / 86400000);
+  const growth  = Math.min(1, calcularGrowth(diasPlantio, planta.regasCount, planta.pancId, planta.sinergiaAtiva) / 100);
 
   const ultimaRega    = planta.dataUltimaRega ? new Date(planta.dataUltimaRega + 'T00:00:00') : plantio;
   const diasDesdeRega = Math.floor(Math.abs(hoje.getTime() - ultimaRega.getTime()) / 86400000);
@@ -758,7 +802,8 @@ const Plant2D = ({ planta, onRegar }: { planta: Planta; onRegar: (id: number) =>
     }, 1850);
   };
 
-  const PlantSprite = growth < 0.25 ? SeedlingSprite
+  const PlantSprite = growth < 0.10 ? SeedSprite
+    : growth < 0.25 ? SeedlingSprite
     : growth < 0.55 ? HerbSprite
     : growth < 0.85 ? BushSprite
     : SunflowerSprite;
