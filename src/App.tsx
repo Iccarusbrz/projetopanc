@@ -3629,10 +3629,11 @@ export default function App() {
   const handleLogout = async () => {
     try {
       await supabase.auth.signOut();
+    } catch (err) {
+      console.error("Erro ao fazer signOut no Supabase:", err);
+    } finally {
       localStorage.removeItem(STORAGE_KEY);
       window.location.reload();
-    } catch (err) {
-      console.error("Erro ao fazer logout:", err);
     }
   };
 
