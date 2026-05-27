@@ -3383,6 +3383,36 @@ const ResourcesModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => v
   );
 };
 
+// ── Client-side data obfuscation / encryption for localStorage ──
+const OBFUSCATION_KEY = 'pancs_quintal_key_2026';
+
+const encryptLocalData = (text: string): string => {
+  try {
+    let result = '';
+    for (let i = 0; i < text.length; i++) {
+      const charCode = text.charCodeAt(i) ^ OBFUSCATION_KEY.charCodeAt(i % OBFUSCATION_KEY.length);
+      result += String.fromCharCode(charCode);
+    }
+    return btoa(unescape(encodeURIComponent(result)));
+  } catch {
+    return text;
+  }
+};
+
+const decryptLocalData = (base64: string): string => {
+  try {
+    const decoded = decodeURIComponent(escape(atob(base64)));
+    let result = '';
+    for (let i = 0; i < decoded.length; i++) {
+      const charCode = decoded.charCodeAt(i) ^ OBFUSCATION_KEY.charCodeAt(i % OBFUSCATION_KEY.length);
+      result += String.fromCharCode(charCode);
+    }
+    return result;
+  } catch {
+    return base64;
+  }
+};
+
 // ── Profile mapping and merging helpers for Supabase ──
 const mapDbToPerfil = (dbProfile: any, localPerfil: any, userObj?: any) => {
   if (!dbProfile) return localPerfil;
@@ -3519,7 +3549,8 @@ export default function App() {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
-        const parsed = JSON.parse(stored);
+        const decrypted = stored.startsWith('{') ? stored : decryptLocalData(stored);
+        const parsed = JSON.parse(decrypted);
         return { ...demoPerfil, ...parsed };
       }
     } catch {
@@ -3599,7 +3630,15 @@ export default function App() {
 
       // 3. Otherwise, do regular merging
       const currentLocalStr = localStorage.getItem(STORAGE_KEY);
-      const currentLocal = currentLocalStr ? JSON.parse(currentLocalStr) : {};
+      let currentLocal: any = {};
+      if (currentLocalStr) {
+        try {
+          const decrypted = currentLocalStr.startsWith('{') ? currentLocalStr : decryptLocalData(currentLocalStr);
+          currentLocal = JSON.parse(decrypted);
+        } catch {
+          currentLocal = {};
+        }
+      }
       
       let merged: any;
       if (dbProfile) {
@@ -3696,7 +3735,9 @@ export default function App() {
       return;
     }
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(perfil));
+      const plainText = JSON.stringify(perfil);
+      const encrypted = encryptLocalData(plainText);
+      localStorage.setItem(STORAGE_KEY, encrypted);
     } catch (error) {
       // ignore quota errors
     }
