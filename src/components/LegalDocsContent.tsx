@@ -1,12 +1,83 @@
 import React from 'react';
 import { Mail, Instagram } from 'lucide-react';
 
+export const ResumoDidaticoContent: React.FC = () => (
+  <div className="space-y-6 text-sm text-ink/90 leading-relaxed">
+    <div className="text-center max-w-lg mx-auto mb-2">
+      <h2 className="text-base font-black uppercase text-ink tracking-wide">
+        Cultivando uma comunidade segura e consciente! 🌿
+      </h2>
+      <p className="text-xs text-ink/70 mt-1.5 leading-relaxed">
+        Boas-vindas ao <strong>Pancs no Quintal Sorocaba</strong>! Para darmos os primeiros passos neste universo botânico, preparamos este guia rápido que resume tudo o que você precisa saber de forma direta, transparente e amigável.
+      </p>
+    </div>
+
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {/* Pilar 1: Gratuito */}
+      <div className="bg-white border-2 border-ink p-4 relative shadow-[4px_4px_0px_#00f3ff] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_#00f3ff] transition-all">
+        <div className="flex items-center gap-2 mb-2">
+          <span className="text-xl">🆓</span>
+          <h4 className="font-black text-xs uppercase tracking-wider text-ink">
+            100% Gratuito & Didático
+          </h4>
+        </div>
+        <p className="text-xs text-ink/80 leading-relaxed">
+          Este aplicativo é de utilidade comunitária, <strong>totalmente voluntário e gratuito</strong>. Não há fins comerciais ou venda de produtos, por isso não existe relação de consumo (afastando-se o CDC).
+        </p>
+      </div>
+
+      {/* Pilar 2: Saúde/IA */}
+      <div className="bg-white border-2 border-ink p-4 relative shadow-[4px_4px_0px_#ff00ff] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_#ff00ff] transition-all">
+        <div className="flex items-center gap-2 mb-2">
+          <span className="text-xl">⚠️</span>
+          <h4 className="font-black text-xs uppercase tracking-wider text-ink">
+            IA & Consumo Seguro
+          </h4>
+        </div>
+        <p className="text-xs text-ink/80 leading-relaxed">
+          O identificador por Inteligência Artificial é opinativo e de suporte. <strong>Não há garantia de precisão</strong>. Nunca ingira plantas baseando-se apenas na IA. A responsabilidade botânica e alimentar é sua!
+        </p>
+      </div>
+
+      {/* Pilar 3: Propriedade/Respeito */}
+      <div className="bg-white border-2 border-ink p-4 relative shadow-[4px_4px_0px_#ffeb3b] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_#ffeb3b] transition-all">
+        <div className="flex items-center gap-2 mb-2">
+          <span className="text-xl">🤝</span>
+          <h4 className="font-black text-xs uppercase tracking-wider text-ink">
+            Respeito & Boa-Fé
+          </h4>
+        </div>
+        <p className="text-xs text-ink/80 leading-relaxed">
+          Todo o acervo original (textos, artes e código) é de autoria do projeto e protegido. <strong>O plágio ou uso comercial são proibidos</strong>. Uso educativo é livre com citação. Brigas judiciais sem lastro configuram má-fé.
+        </p>
+      </div>
+
+      {/* Pilar 4: LGPD */}
+      <div className="bg-white border-2 border-ink p-4 relative shadow-[4px_4px_0px_#39ff14] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_#39ff14] transition-all">
+        <div className="flex items-center gap-2 mb-2">
+          <span className="text-xl">🔒</span>
+          <h4 className="font-black text-xs uppercase tracking-wider text-ink">
+            Privacidade & LGPD
+          </h4>
+        </div>
+        <p className="text-xs text-ink/80 leading-relaxed">
+          Respeitamos seus dados. Por padrão, seu progresso é salvo <strong>somente no seu próprio aparelho (localmente)</strong>. O envio de dados ao banco na nuvem só ocorre se você optar por criar um login para sincronização.
+        </p>
+      </div>
+    </div>
+
+    <div className="bg-emerald-50 border-2 border-emerald-500 p-3.5 text-center text-xs text-emerald-950 font-bold">
+      💡 Se preferir ler os termos jurídicos completos ou a política de privacidade integral, basta clicar nas abas no topo deste painel a qualquer momento.
+    </div>
+  </div>
+);
+
 export const TermosContent: React.FC = () => (
   <div className="space-y-6 text-sm text-ink/90 leading-relaxed">
-    <div className="bg-red-50 border-l-4 border-red-500 p-4 mb-4">
-      <p className="text-xs font-black uppercase text-red-700 tracking-wider mb-1">📢 AVISO DE EXTREMA IMPORTÂNCIA JURÍDICA</p>
-      <p className="text-xs text-red-950 font-bold leading-normal">
-        Ao aceitar estes termos, você firma um contrato de adesão eletrônico vinculante. A alegação de não leitura das cláusulas abaixo é ineficaz sob as leis brasileiras. Leia com atenção antes de prosseguir.
+    <div className="bg-emerald-50 border-l-4 border-emerald-500 p-4 mb-4 text-emerald-950">
+      <p className="text-xs font-black uppercase text-emerald-800 tracking-wider mb-1">🤝 Nosso Acordo de Convivência e Segurança Comunitária</p>
+      <p className="text-xs font-bold leading-normal">
+        Ao clicar em aceitar, você concorda com estas diretrizes. Embora o aceite e a leitura sejam necessários para prosseguirmos de forma juridicamente segura no Brasil, buscamos redigir tudo de forma clara, didática e direta para que você conheça perfeitamente seus direitos e responsabilidades botânicas ao usar o aplicativo! 🌱
       </p>
     </div>
 

@@ -1,7 +1,7 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ShieldCheck, FileText, AlertTriangle, CheckCircle2, ChevronDown, Leaf, Instagram, Mail } from 'lucide-react';
-import { TermosContent, LgpdContent } from './LegalDocsContent';
+import { ShieldCheck, FileText, CheckCircle2, ChevronDown, Leaf } from 'lucide-react';
+import { TermosContent, LgpdContent, ResumoDidaticoContent } from './LegalDocsContent';
 
 interface TermsGateProps {
   onAccept: () => void;
@@ -10,15 +10,32 @@ interface TermsGateProps {
 export const TermsGate: React.FC<TermsGateProps> = ({ onAccept }) => {
   const [scrolledToBottom, setScrolledToBottom] = useState(false);
   const [checked, setChecked] = useState(false);
-  const [activeDoc, setActiveDoc] = useState<'termos' | 'lgpd'>('termos');
+  const [activeDoc, setActiveDoc] = useState<'resumo' | 'termos' | 'lgpd'>('resumo');
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const handleScroll = () => {
     const el = scrollRef.current;
     if (!el) return;
-    const atBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
+    const atBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 45;
     if (atBottom) setScrolledToBottom(true);
   };
+
+  // Efeito para verificar se o conteúdo cabe inteiro sem rolagem
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    
+    // Pequeno delay para garantir que o layout renderizou
+    const timer = setTimeout(() => {
+      if (el.scrollHeight <= el.clientHeight + 10) {
+        setScrolledToBottom(true);
+      } else {
+        setScrolledToBottom(false);
+      }
+    }, 150);
+    
+    return () => clearTimeout(timer);
+  }, [activeDoc]);
 
   const canAccept = scrolledToBottom && checked;
 
@@ -27,11 +44,11 @@ export const TermsGate: React.FC<TermsGateProps> = ({ onAccept }) => {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="fixed inset-0 z-[500] bg-ink flex items-center justify-center p-4"
+        className="fixed inset-0 z-[500] bg-ink/75 backdrop-blur-md flex items-center justify-center p-4"
       >
         {/* Decorative background pattern */}
         <div
-          className="absolute inset-0 opacity-[0.04]"
+          className="absolute inset-0 opacity-[0.06]"
           style={{
             backgroundImage: 'repeating-linear-gradient(45deg, #39ff14 0, #39ff14 1px, transparent 0, transparent 50%)',
             backgroundSize: '20px 20px',
@@ -45,46 +62,55 @@ export const TermsGate: React.FC<TermsGateProps> = ({ onAccept }) => {
           className="relative bg-paper border-4 border-ink w-full max-w-2xl flex flex-col shadow-[16px_16px_0px_#39ff14] max-h-[92vh]"
         >
           {/* ── Header ── */}
-          <div className="bg-ink border-b-4 border-neon-green p-5 shrink-0">
+          <div className="bg-neon-green border-b-4 border-ink p-5 shrink-0">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-neon-green border-2 border-ink flex items-center justify-center shrink-0">
-                <Leaf size={26} className="text-ink" />
+              <div className="w-12 h-12 bg-ink border-2 border-ink flex items-center justify-center shrink-0">
+                <Leaf size={26} className="text-neon-green" />
               </div>
               <div>
-                <p className="text-neon-green text-[10px] font-black uppercase tracking-[0.3em]">Pancs no Quintal Sorocaba</p>
-                <h1 className="text-white text-xl font-black uppercase leading-tight">
-                  Antes de continuar
+                <p className="text-ink/60 text-[10px] font-black uppercase tracking-[0.2em] leading-none">Pancs no Quintal Sorocaba</p>
+                <h1 className="text-ink text-xl font-black uppercase leading-tight mt-1">
+                  Sua jornada começa aqui! 🌱
                 </h1>
               </div>
             </div>
           </div>
 
-          {/* ── Warning banner ── */}
-          <div className="bg-amber-400 border-b-4 border-ink px-5 py-3 flex items-start gap-3 shrink-0">
-            <AlertTriangle size={20} className="text-ink mt-0.5 shrink-0" />
-            <p className="text-ink text-xs font-bold leading-snug">
-              Para usar este aplicativo você precisa ler e aceitar nossos Termos de Uso e Política de Privacidade (LGPD).
-              Role até o final do documento para liberar o aceite.
+          {/* ── Welcome banner ── */}
+          <div className="bg-emerald-50 border-b-4 border-ink px-5 py-4 flex items-start gap-3 shrink-0">
+            <div className="w-6 h-6 bg-emerald-500 border border-ink rounded-full flex items-center justify-center text-white shrink-0 mt-0.5 animate-bounce">
+              🌱
+            </div>
+            <p className="text-emerald-950 text-xs font-semibold leading-relaxed">
+              <strong>Boas-vindas, Explorador!</strong> Preparamos este resumo didático para você entender o projeto de forma rápida e segura. Se preferir ler os termos jurídicos completos, eles estão disponíveis nas abas abaixo!
             </p>
           </div>
 
           {/* ── Tab selector ── */}
           <div className="flex border-b-4 border-ink shrink-0">
             <button
-              onClick={() => { setActiveDoc('termos'); setScrolledToBottom(false); if (scrollRef.current) scrollRef.current.scrollTop = 0; }}
-              className={`flex-1 py-3 px-4 text-xs font-black uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2 ${
+              onClick={() => { setActiveDoc('resumo'); setChecked(false); if (scrollRef.current) scrollRef.current.scrollTop = 0; }}
+              className={`flex-1 py-3.5 px-2 text-[10px] sm:text-xs font-black uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
+                activeDoc === 'resumo' ? 'bg-ink text-neon-green' : 'bg-white/60 text-ink hover:bg-white'
+              }`}
+            >
+              🌱 Guia Rápido
+            </button>
+            <button
+              onClick={() => { setActiveDoc('termos'); setChecked(false); if (scrollRef.current) scrollRef.current.scrollTop = 0; }}
+              className={`flex-1 py-3.5 px-2 text-[10px] sm:text-xs font-black uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
                 activeDoc === 'termos' ? 'bg-ink text-neon-green' : 'bg-white/60 text-ink hover:bg-white'
               }`}
             >
-              <FileText size={14} /> Termos de Uso
+              <FileText size={13} /> Termos de Uso
             </button>
             <button
-              onClick={() => { setActiveDoc('lgpd'); setScrolledToBottom(false); if (scrollRef.current) scrollRef.current.scrollTop = 0; }}
-              className={`flex-1 py-3 px-4 text-xs font-black uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2 ${
+              onClick={() => { setActiveDoc('lgpd'); setChecked(false); if (scrollRef.current) scrollRef.current.scrollTop = 0; }}
+              className={`flex-1 py-3.5 px-2 text-[10px] sm:text-xs font-black uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
                 activeDoc === 'lgpd' ? 'bg-ink text-neon-green' : 'bg-white/60 text-ink hover:bg-white'
               }`}
             >
-              <ShieldCheck size={14} /> Privacidade & LGPD
+              <ShieldCheck size={13} /> Privacidade & LGPD
             </button>
           </div>
 
@@ -92,19 +118,21 @@ export const TermsGate: React.FC<TermsGateProps> = ({ onAccept }) => {
           <div
             ref={scrollRef}
             onScroll={handleScroll}
-            className="overflow-y-auto flex-1 p-5 text-sm text-ink/85 leading-relaxed space-y-5"
+            className="overflow-y-auto flex-1 p-6 text-sm text-ink/85 leading-relaxed space-y-5"
           >
-            {activeDoc === 'termos' ? <TermosContent /> : <LgpdContent />}
+            {activeDoc === 'resumo' && <ResumoDidaticoContent />}
+            {activeDoc === 'termos' && <TermosContent />}
+            {activeDoc === 'lgpd' && <LgpdContent />}
 
             {/* Bottom sentinel with scroll prompt */}
             {!scrolledToBottom && (
               <motion.div
                 animate={{ y: [0, 6, 0] }}
                 transition={{ duration: 1.2, repeat: Infinity }}
-                className="flex flex-col items-center gap-1 text-ink/40 pt-4"
+                className="flex flex-col items-center gap-1 text-emerald-800 pt-4"
               >
-                <ChevronDown size={22} />
-                <span className="text-[10px] uppercase font-bold tracking-widest">Role até o final</span>
+                <ChevronDown size={22} className="text-emerald-600" />
+                <span className="text-[10px] uppercase font-black tracking-widest text-emerald-700">Role para continuar lendo</span>
               </motion.div>
             )}
 
@@ -112,10 +140,10 @@ export const TermsGate: React.FC<TermsGateProps> = ({ onAccept }) => {
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex items-center gap-2 text-emerald-700 pt-2 border-t-2 border-emerald-300"
+                className="flex items-center gap-2 text-emerald-700 pt-3 border-t-2 border-emerald-300"
               >
-                <CheckCircle2 size={16} className="shrink-0" />
-                <span className="text-xs font-bold">Você leu o documento completo!</span>
+                <CheckCircle2 size={16} className="shrink-0 text-emerald-600" />
+                <span className="text-xs font-black uppercase tracking-wider">Leitura concluída! Agora você já pode aceitar.</span>
               </motion.div>
             )}
           </div>
@@ -123,20 +151,18 @@ export const TermsGate: React.FC<TermsGateProps> = ({ onAccept }) => {
           {/* ── Accept section ── */}
           <div className="border-t-4 border-ink p-5 bg-paper shrink-0 space-y-4">
             {/* Checkbox */}
-            <label className={`flex items-start gap-3 cursor-pointer group ${!scrolledToBottom ? 'opacity-40 pointer-events-none' : ''}`}>
+            <label className={`flex items-start gap-3 cursor-pointer group ${!scrolledToBottom ? 'opacity-50 pointer-events-none' : ''}`}>
               <div
                 onClick={() => scrolledToBottom && setChecked(!checked)}
-                className={`w-5 h-5 border-2 border-ink shrink-0 mt-0.5 flex items-center justify-center transition-colors cursor-pointer ${
+                className={`w-5.5 h-5.5 border-2 border-ink shrink-0 mt-0.5 flex items-center justify-center transition-colors cursor-pointer ${
                   checked ? 'bg-ink' : 'bg-white group-hover:bg-ink/10'
                 }`}
               >
                 {checked && <CheckCircle2 size={12} className="text-neon-green" />}
               </div>
               <span className="text-xs font-bold text-ink leading-snug">
-                Li e concordo com os <strong>Termos de Uso</strong> e a{' '}
-                <strong>Política de Privacidade & LGPD</strong> do Pancs no Quintal Sorocaba.
-                Compreendo que as informações sobre plantas têm caráter educacional e não
-                substituem orientação de profissionais de saúde.
+                Li o resumo didático e concordo com os <strong>Termos de Uso</strong> e a{' '}
+                <strong>Política de Privacidade & LGPD</strong> em sua totalidade.
               </span>
             </label>
 
@@ -154,12 +180,12 @@ export const TermsGate: React.FC<TermsGateProps> = ({ onAccept }) => {
               {!scrolledToBottom
                 ? '⬇️ Role o documento para continuar'
                 : !checked
-                ? '☑️ Marque a caixa acima para aceitar'
-                : '✅ Aceito — Entrar no Pancs no Quintal'}
+                ? '☑️ Marque a caixinha acima para aceitar'
+                : '🌱 Aceito — Começar minha jornada!'}
             </motion.button>
 
             <p className="text-[10px] text-center text-ink/40 font-bold">
-              Esta aceitação fica registrada localmente no seu dispositivo. · Maio de 2026
+              Seu consentimento é registrado localmente no seu dispositivo. · Maio de 2026
             </p>
           </div>
         </motion.div>
