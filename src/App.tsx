@@ -73,6 +73,8 @@ import {
   Printer,
   Scan,
   Leaf,
+  Instagram,
+  Mail,
 } from 'lucide-react';
 import { MODULOS_PANC, HISTORIAS, EVENTOS, PANCS_CATALOGO, PANC_DO_MES, QUIZ_IDENTIFICACAO, QUIZ_CULTIVO, QUIZ_GASTRONOMIA, RECEITAS_PANC, EBOOKS, FLASHCARDS_IDENTIFICACAO, FLASHCARDS_CULTIVO, FLASHCARDS_GASTRONOMIA, FLASHCARDS_SEGURANCA, QUIZ_SEGURANCA, REGIOES_PANC, QUIZ_EMPREENDEDORISMO, QUIZ_FARMACIA, FLASHCARDS_EMPREENDEDORISMO, FLASHCARDS_FARMACIA } from './constants';
 import { Trilha, Historia, Evento, KPI } from './types';
@@ -2047,12 +2049,51 @@ const Footer = ({ setActiveTab, setIsResourcesOpen }: any) => (
 
       <div>
         <h4 className="font-display font-bold mb-6 uppercase tracking-widest text-terra-500">Contato</h4>
-        <ul className="space-y-3 text-terra-300">
-          <li className="flex items-center gap-2"><Globe size={16} /> sorocaba.sp.gov.br</li>
-          <li className="flex items-center gap-2"><MessageSquare size={16} /> Redes Sociais</li>
-          <li className="mt-6">
-            <span className="text-[10px] uppercase font-bold text-terra-500 block mb-2">Canal de Ética</span>
-            <button className="text-xs underline hover:text-white">Ouvidoria</button>
+        <ul className="space-y-4 text-terra-300">
+          <li>
+            <span className="text-[10px] uppercase font-bold text-terra-500 block mb-1">E-mail</span>
+            <a
+              href="mailto:julio.cghenrique@gmail.com"
+              className="flex items-center gap-2 hover:text-white transition-colors"
+            >
+              <Mail size={15} />
+              julio.cghenrique@gmail.com
+            </a>
+          </li>
+          <li>
+            <span className="text-[10px] uppercase font-bold text-terra-500 block mb-2">Instagram</span>
+            <div className="flex flex-col gap-2">
+              <a
+                href="https://instagram.com/juliocghenrique"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 hover:text-white transition-colors"
+              >
+                <Instagram size={15} />
+                @juliocghenrique
+              </a>
+              <a
+                href="https://instagram.com/nlrbassi"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 hover:text-white transition-colors"
+              >
+                <Instagram size={15} />
+                @nlrbassi
+              </a>
+            </div>
+          </li>
+          <li className="mt-2">
+            <span className="text-[10px] uppercase font-bold text-terra-500 block mb-1">Site</span>
+            <a
+              href="https://sorocaba.sp.gov.br"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 hover:text-white transition-colors"
+            >
+              <Globe size={15} />
+              sorocaba.sp.gov.br
+            </a>
           </li>
         </ul>
       </div>
