@@ -11,6 +11,7 @@ import { PlantIdentifier } from './components/PlantIdentifier';
 import { FarmaciaPage } from './components/FarmaciaPage';
 import { AuthModal } from './components/AuthModal';
 import { HelpModal } from './components/HelpModal';
+import { LgpdModal, TermosModal } from './components/LegalModal';
 import { supabase } from './lib/supabase';
 import { 
   Map as MapIcon, 
@@ -1992,7 +1993,13 @@ const AcessibilidadePage = () => (
     </div>
 );
 
-const Footer = ({ setActiveTab, setIsResourcesOpen }: any) => (
+const Footer = ({ setActiveTab, setIsResourcesOpen }: any) => {
+  const [lgpdOpen, setLgpdOpen] = useState(false);
+  const [termosOpen, setTermosOpen] = useState(false);
+  return (
+  <>
+  <LgpdModal isOpen={lgpdOpen} onClose={() => setLgpdOpen(false)} />
+  <TermosModal isOpen={termosOpen} onClose={() => setTermosOpen(false)} />
   <footer className="bg-ink text-white py-16 px-4 border-t-4 border-neon-green">
     <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
       <div className="md:col-span-2">
@@ -2101,12 +2108,14 @@ const Footer = ({ setActiveTab, setIsResourcesOpen }: any) => (
     <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-terra-500">
       <p>© 2026 Pancs no Quintal Sorocaba — por Julio Cesar e Ana Laura Bassi ❤️</p>
       <div className="flex gap-6">
-        <button onClick={() => alert('Política de Privacidade e LGPD será publicada na versão final do Diário Oficial.')} className="hover:underline">Privacidade & LGPD</button>
-        <button onClick={() => alert('Termos de Uso em elaboração.')} className="hover:underline">Termos de Uso</button>
+        <button onClick={() => setLgpdOpen(true)} className="hover:underline cursor-pointer">Privacidade & LGPD</button>
+        <button onClick={() => setTermosOpen(true)} className="hover:underline cursor-pointer">Termos de Uso</button>
       </div>
     </div>
   </footer>
-);
+  </>
+  );
+};
 
 const LaboratorioPage = () => null; // Removed in favor of PlantarPage
 
