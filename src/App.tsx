@@ -2099,7 +2099,7 @@ const Footer = ({ setActiveTab, setIsResourcesOpen }: any) => (
       </div>
     </div>
     <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-terra-500">
-      <p>© 2026 Pancs no Quintal Sorocaba. Feito com ❤️ no mutirão.</p>
+      <p>© 2026 Pancs no Quintal Sorocaba — por Julio Cesar e Ana Laura Bassi ❤️</p>
       <div className="flex gap-6">
         <button onClick={() => alert('Política de Privacidade e LGPD será publicada na versão final do Diário Oficial.')} className="hover:underline">Privacidade & LGPD</button>
         <button onClick={() => alert('Termos de Uso em elaboração.')} className="hover:underline">Termos de Uso</button>
