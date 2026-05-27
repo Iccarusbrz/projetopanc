@@ -3628,11 +3628,30 @@ export default function App() {
 
   const handleLogout = async () => {
     try {
-      await supabase.auth.signOut();
+      // Race signOut against a 600ms timeout to avoid hanging indefinitely if offline/blocked
+      await Promise.race([
+        supabase.auth.signOut(),
+        new Promise((resolve) => setTimeout(resolve, 600))
+      ]);
     } catch (err) {
       console.error("Erro ao fazer signOut no Supabase:", err);
     } finally {
+      // Clear main app data
       localStorage.removeItem(STORAGE_KEY);
+      
+      // Manually purge Supabase token/session keys from localStorage to ensure logout
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key && (key.startsWith('sb-') || key.includes('supabase'))) {
+            localStorage.removeItem(key);
+          }
+        }
+      } catch (e) {
+        console.error("Erro ao limpar chaves do Supabase:", e);
+      }
+      
+      // Reload page to reset all React state
       window.location.reload();
     }
   };
