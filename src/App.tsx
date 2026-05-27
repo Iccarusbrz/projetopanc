@@ -12,6 +12,7 @@ import { FarmaciaPage } from './components/FarmaciaPage';
 import { AuthModal } from './components/AuthModal';
 import { HelpModal } from './components/HelpModal';
 import { LgpdModal, TermosModal } from './components/LegalModal';
+import { TermsGate } from './components/TermsGate';
 import { supabase } from './lib/supabase';
 import { 
   Map as MapIcon, 
@@ -3477,6 +3478,16 @@ export default function App() {
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isHelpOpen, setIsHelpOpen] = useState(false);
 
+  // ── Terms acceptance gate ──
+  const TERMS_KEY = 'pancs_terms_accepted_v1';
+  const [termsAccepted, setTermsAccepted] = useState<boolean>(() => {
+    try { return localStorage.getItem(TERMS_KEY) === 'true'; } catch { return false; }
+  });
+  const handleAcceptTerms = () => {
+    try { localStorage.setItem(TERMS_KEY, 'true'); } catch {}
+    setTermsAccepted(true);
+  };
+
   const [targetPancFilter, setTargetPancFilter] = useState<string | null>(null);
   const [selectedPancId, setSelectedPancId] = useState<string | null>(null);
 
@@ -3705,109 +3716,115 @@ export default function App() {
       ${dyslexicFont ? 'dyslexic-font-mode' : ''}
       min-h-screen flex flex-col transition-all duration-300
     `}>
-      <a href="#main-content" className="skip-link font-bold focus:!top-0">Pular para o conteúdo principal</a>
+      {!termsAccepted ? (
+        <TermsGate onAccept={handleAcceptTerms} />
+      ) : (
+        <>
+          <a href="#main-content" className="skip-link font-bold focus:!top-0">Pular para o conteúdo principal</a>
 
-      {/* Offline Banner */}
-      <AnimatePresence>
-        {!isOnline && (
-          <motion.div 
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="bg-orange-500 text-white text-[10px] font-black uppercase tracking-widest py-1.5 flex items-center justify-center gap-2 border-b-2 border-ink"
-          >
-            <WifiOff size={14} /> Você está em modo offline. O catálogo continua disponível.
-          </motion.div>
-        )}
-      </AnimatePresence>
+          {/* Offline Banner */}
+          <AnimatePresence>
+            {!isOnline && (
+              <motion.div 
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                className="bg-orange-500 text-white text-[10px] font-black uppercase tracking-widest py-1.5 flex items-center justify-center gap-2 border-b-2 border-ink"
+              >
+                <WifiOff size={14} /> Você está em modo offline. O catálogo continua disponível.
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-      <Navbar 
-        lowData={lowData} 
-        setLowData={setLowData} 
-        activeTab={activeTab} 
-        setActiveTab={setActiveTab} 
-        onPassaporteClick={() => setIsPassaporteOpen(true)}
-        sessionUser={sessionUser}
-        perfil={perfil}
-      />
+          <Navbar 
+            lowData={lowData} 
+            setLowData={setLowData} 
+            activeTab={activeTab} 
+            setActiveTab={setActiveTab} 
+            onPassaporteClick={() => setIsPassaporteOpen(true)}
+            sessionUser={sessionUser}
+            perfil={perfil}
+          />
 
-      <main id="main-content" className="flex-grow">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 18, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -18, scale: 0.98 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {activeTab === 'home' && <TabuleiroHome setActiveTab={setActiveTab} onReceitaClick={handleReceitaClick} onPancSelect={setSelectedPancId} />}
-            {activeTab === 'aprender' && (
-              <AprenderPage 
-                perfil={perfil} 
-                setPerfil={setPerfil} 
-                sessionUser={sessionUser}
-                setIsAuthModalOpen={setIsAuthModalOpen}
+          <main id="main-content" className="flex-grow">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTab}
+                initial={{ opacity: 0, y: 18, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -18, scale: 0.98 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {activeTab === 'home' && <TabuleiroHome setActiveTab={setActiveTab} onReceitaClick={handleReceitaClick} onPancSelect={setSelectedPancId} />}
+                {activeTab === 'aprender' && (
+                  <AprenderPage 
+                    perfil={perfil} 
+                    setPerfil={setPerfil} 
+                    sessionUser={sessionUser}
+                    setIsAuthModalOpen={setIsAuthModalOpen}
+                  />
+                )}
+                {activeTab === 'farmacia' && <FarmaciaPage />}
+                {activeTab === 'plantar' && <PlantarPage perfil={perfil} setPerfil={setPerfil} discoverPanc={discoverPancById} />}
+                {activeTab === 'biblioteca' && <BibliotecaPage discoverPanc={discoverPancById} trackDownload={trackRecipeDownload} targetPancFilter={targetPancFilter} setTargetPancFilter={setTargetPancFilter} />}
+                {activeTab === 'seguranca' && <SegurancaPage />}
+                {activeTab === 'identificar' && <PlantIdentifier onPancSelect={(id) => { setSelectedPancId(id); }} />}
+                {activeTab === 'privacidade' && <PrivacidadePage />}
+                {activeTab === 'termos' && <TermosPage />}
+                {activeTab === 'acessibilidade' && <AcessibilidadePage />}
+              </motion.div>
+            </AnimatePresence>
+          </main>
+
+          <Footer setActiveTab={setActiveTab} setIsResourcesOpen={setIsResourcesOpen} />
+          
+          <AnimatePresence>
+            {selectedPancId && PANCS_CATALOGO.find(p => p.id === selectedPancId) && (
+              <PancDetail 
+                panc={PANCS_CATALOGO.find(p => p.id === selectedPancId)} 
+                onBack={() => setSelectedPancId(null)} 
               />
             )}
-            {activeTab === 'farmacia' && <FarmaciaPage />}
-            {activeTab === 'plantar' && <PlantarPage perfil={perfil} setPerfil={setPerfil} discoverPanc={discoverPancById} />}
-            {activeTab === 'biblioteca' && <BibliotecaPage discoverPanc={discoverPancById} trackDownload={trackRecipeDownload} targetPancFilter={targetPancFilter} setTargetPancFilter={setTargetPancFilter} />}
-            {activeTab === 'seguranca' && <SegurancaPage />}
-            {activeTab === 'identificar' && <PlantIdentifier onPancSelect={(id) => { setSelectedPancId(id); }} />}
-            {activeTab === 'privacidade' && <PrivacidadePage />}
-            {activeTab === 'termos' && <TermosPage />}
-            {activeTab === 'acessibilidade' && <AcessibilidadePage />}
-          </motion.div>
-        </AnimatePresence>
-      </main>
-
-      <Footer setActiveTab={setActiveTab} setIsResourcesOpen={setIsResourcesOpen} />
-      
-      <AnimatePresence>
-        {selectedPancId && PANCS_CATALOGO.find(p => p.id === selectedPancId) && (
-          <PancDetail 
-            panc={PANCS_CATALOGO.find(p => p.id === selectedPancId)} 
-            onBack={() => setSelectedPancId(null)} 
+          </AnimatePresence>
+          
+          <PassaporteModal 
+            isOpen={isPassaporteOpen} 
+            onClose={() => setIsPassaporteOpen(false)} 
+            perfil={perfil}
+            setPerfil={setPerfil}
+            sessionUser={sessionUser}
+            setIsAuthModalOpen={setIsAuthModalOpen}
+            handleLogout={handleLogout}
           />
-        )}
-      </AnimatePresence>
-      
-      <PassaporteModal 
-        isOpen={isPassaporteOpen} 
-        onClose={() => setIsPassaporteOpen(false)} 
-        perfil={perfil}
-        setPerfil={setPerfil}
-        sessionUser={sessionUser}
-        setIsAuthModalOpen={setIsAuthModalOpen}
-        handleLogout={handleLogout}
-      />
 
-      <AuthModal 
-        isOpen={isAuthModalOpen}
-        onClose={() => setIsAuthModalOpen(false)}
-        onSuccess={() => {
-          setIsAuthModalOpen(false);
-          setIsPassaporteOpen(true);
-        }}
-      />
-
-      <HelpModal 
-        isOpen={isHelpOpen}
-        onClose={() => setIsHelpOpen(false)}
-        setActiveTab={setActiveTab}
-      />
-
-      <AnimatePresence>
-        {isResourcesOpen && (
-          <ResourcesModal 
-            isOpen={isResourcesOpen} 
-            onClose={() => setIsResourcesOpen(false)} 
+          <AuthModal 
+            isOpen={isAuthModalOpen}
+            onClose={() => setIsAuthModalOpen(false)}
+            onSuccess={() => {
+              setIsAuthModalOpen(false);
+              setIsPassaporteOpen(true);
+            }}
           />
-        )}
-      </AnimatePresence>
+
+          <HelpModal 
+            isOpen={isHelpOpen}
+            onClose={() => setIsHelpOpen(false)}
+            setActiveTab={setActiveTab}
+          />
+
+          <AnimatePresence>
+            {isResourcesOpen && (
+              <ResourcesModal 
+                isOpen={isResourcesOpen} 
+                onClose={() => setIsResourcesOpen(false)} 
+              />
+            )}
+          </AnimatePresence>
+        </>
+      )}
       
       {/* Floating Accessibility Widget */}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
+      <div className="fixed bottom-6 right-6 z-[600] flex flex-col items-end gap-2">
         <AnimatePresence>
           {isA11yMenuOpen && (
             <motion.div
@@ -3861,14 +3878,16 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        <button 
-          aria-label="Abrir guia de ajuda"
-          onClick={() => setIsHelpOpen(true)}
-          className="w-14 h-14 rounded-full border-4 border-ink bg-amber-400 text-ink flex items-center justify-center shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:scale-110 transition-transform cursor-pointer mb-1"
-          title="Guia de Ajuda & FAQs"
-        >
-          <HelpCircle size={28} />
-        </button>
+        {termsAccepted && (
+          <button 
+            aria-label="Abrir guia de ajuda"
+            onClick={() => setIsHelpOpen(true)}
+            className="w-14 h-14 rounded-full border-4 border-ink bg-amber-400 text-ink flex items-center justify-center shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:scale-110 transition-transform cursor-pointer mb-1"
+            title="Guia de Ajuda & FAQs"
+          >
+            <HelpCircle size={28} />
+          </button>
+        )}
 
         <button 
           aria-label={isA11yMenuOpen ? "Fechar menu de acessibilidade" : "Abrir menu de acessibilidade"}
