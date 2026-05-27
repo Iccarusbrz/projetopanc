@@ -34,6 +34,11 @@ create policy "Usuários podem atualizar o próprio perfil."
   on profiles for update
   using ( auth.uid() = id );
 
+-- Usuários podem inserir o próprio perfil (necessário para upsert)
+create policy "Usuários podem inserir o próprio perfil."
+  on profiles for insert
+  with check ( auth.uid() = id );
+
 -- Criação automática do perfil ao se cadastrar
 create function public.handle_new_user()
 returns trigger as $$

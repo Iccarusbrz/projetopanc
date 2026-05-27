@@ -3493,6 +3493,7 @@ export default function App() {
 
   // ── Persistence key ──
   const STORAGE_KEY = 'bairros_vivos_perfil_v2';
+  const syncDoneRef = useRef(true); // Default to true (guest mode)
 
   // Demo default — reset to zero for proper user progression
   const demoPerfil = {
@@ -3617,6 +3618,7 @@ export default function App() {
       }
 
       setPerfil(merged);
+      syncDoneRef.current = true; // Sync complete, enable writes
 
       // Save back to DB to ensure DB has the merged fields
       const dbData = mapPerfilToDb(merged);
@@ -3662,7 +3664,10 @@ export default function App() {
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSessionUser(session?.user ?? null);
       if (session?.user) {
+        syncDoneRef.current = false;
         syncProfileFromSupabase(session.user);
+      } else {
+        syncDoneRef.current = true;
       }
     });
 
@@ -3671,7 +3676,10 @@ export default function App() {
       const u = session?.user ?? null;
       setSessionUser(u);
       if ((event === 'SIGNED_IN' || event === 'USER_UPDATED') && u) {
+        syncDoneRef.current = false;
         await syncProfileFromSupabase(u);
+      } else if (event === 'SIGNED_OUT') {
+        syncDoneRef.current = true;
       }
     });
 
@@ -3693,8 +3701,8 @@ export default function App() {
       // ignore quota errors
     }
 
-    // Sync to Supabase if logged in
-    if (sessionUser) {
+    // Sync to Supabase if logged in and initial sync is complete
+    if (sessionUser && syncDoneRef.current) {
       const dbData = mapPerfilToDb(perfil);
       supabase.from('profiles').update(dbData).eq('id', sessionUser.id)
         .then(({ error }) => {
