@@ -2,75 +2,76 @@ import React from 'react';
 import { Mail, Instagram } from 'lucide-react';
 
 export const ResumoDidaticoContent: React.FC = () => (
-  <div className="space-y-6 text-sm text-ink/90 leading-relaxed">
-    <div className="text-center max-w-lg mx-auto mb-2">
-      <h2 className="text-base font-black uppercase text-ink tracking-wide">
+  <div className="space-y-4 sm:space-y-6 text-sm text-ink leading-relaxed">
+    <div className="text-center max-w-lg mx-auto mb-1">
+      <h2 className="text-sm sm:text-base font-black uppercase text-ink tracking-wide">
         Cultivando uma comunidade segura e consciente! 🌿
       </h2>
-      <p className="text-xs text-ink/70 mt-1.5 leading-relaxed">
-        Boas-vindas ao <strong>Pancs no Quintal Sorocaba</strong>! Para darmos os primeiros passos neste universo botânico, preparamos este guia rápido que resume tudo o que você precisa saber de forma direta, transparente e amigável.
+      <p className="text-[11px] sm:text-xs text-ink font-semibold mt-1 leading-relaxed">
+        Boas-vindas ao <strong>Pancs no Quintal Sorocaba</strong>! Para darmos os primeiros passos neste universo botânico de forma segura, criamos este guia didático resumido para você entender tudo num piscar de olhos.
       </p>
     </div>
 
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
       {/* Pilar 1: Gratuito */}
-      <div className="bg-white border-2 border-ink p-4 relative shadow-[4px_4px_0px_#00f3ff] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_#00f3ff] transition-all">
-        <div className="flex items-center gap-2 mb-2">
-          <span className="text-xl">🆓</span>
-          <h4 className="font-black text-xs uppercase tracking-wider text-ink">
+      <div className="bg-white border-2 border-ink p-3.5 relative shadow-[4px_4px_0px_#00f3ff] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_#00f3ff] transition-all">
+        <div className="flex items-center gap-2 mb-1.5">
+          <span className="text-lg">🆓</span>
+          <h4 className="font-black text-xs sm:text-sm uppercase tracking-wider text-ink">
             100% Gratuito & Didático
           </h4>
         </div>
-        <p className="text-xs text-ink/80 leading-relaxed">
-          Este aplicativo é de utilidade comunitária, <strong>totalmente voluntário e gratuito</strong>. Não há fins comerciais ou venda de produtos, por isso não existe relação de consumo (afastando-se o CDC).
+        <p className="text-[11px] sm:text-xs text-ink font-bold leading-relaxed">
+          Este aplicativo é de utilidade comunitária, <span className="font-black underline">totalmente voluntário e gratuito</span>. Não há fins comerciais ou venda de produtos, por isso não existe relação de consumo.
         </p>
       </div>
 
       {/* Pilar 2: Saúde/IA */}
-      <div className="bg-white border-2 border-ink p-4 relative shadow-[4px_4px_0px_#ff00ff] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_#ff00ff] transition-all">
-        <div className="flex items-center gap-2 mb-2">
-          <span className="text-xl">⚠️</span>
-          <h4 className="font-black text-xs uppercase tracking-wider text-ink">
+      <div className="bg-white border-2 border-ink p-3.5 relative shadow-[4px_4px_0px_#ff00ff] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_#ff00ff] transition-all">
+        <div className="flex items-center gap-2 mb-1.5">
+          <span className="text-lg">⚠️</span>
+          <h4 className="font-black text-xs sm:text-sm uppercase tracking-wider text-ink">
             IA & Consumo Seguro
           </h4>
         </div>
-        <p className="text-xs text-ink/80 leading-relaxed">
-          O identificador por Inteligência Artificial é opinativo e de suporte. <strong>Não há garantia de precisão</strong>. Nunca ingira plantas baseando-se apenas na IA. A responsabilidade botânica e alimentar é sua!
+        <p className="text-[11px] sm:text-xs text-ink font-bold leading-relaxed">
+          O identificador por Inteligência Artificial é opinativo. <span className="font-black underline text-red-600">Não há garantia de precisão</span>. Nunca ingira plantas baseando-se apenas na IA. A responsabilidade botânica e alimentar é inteiramente sua!
         </p>
       </div>
 
       {/* Pilar 3: Propriedade/Respeito */}
-      <div className="bg-white border-2 border-ink p-4 relative shadow-[4px_4px_0px_#ffeb3b] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_#ffeb3b] transition-all">
-        <div className="flex items-center gap-2 mb-2">
-          <span className="text-xl">🤝</span>
-          <h4 className="font-black text-xs uppercase tracking-wider text-ink">
+      <div className="bg-white border-2 border-ink p-3.5 relative shadow-[4px_4px_0px_#ffeb3b] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_#ffeb3b] transition-all">
+        <div className="flex items-center gap-2 mb-1.5">
+          <span className="text-lg">🤝</span>
+          <h4 className="font-black text-xs sm:text-sm uppercase tracking-wider text-ink">
             Respeito & Boa-Fé
           </h4>
         </div>
-        <p className="text-xs text-ink/80 leading-relaxed">
-          Todo o acervo original (textos, artes e código) é de autoria do projeto e protegido. <strong>O plágio ou uso comercial são proibidos</strong>. Uso educativo é livre com citação. Brigas judiciais sem lastro configuram má-fé.
+        <p className="text-[11px] sm:text-xs text-ink font-bold leading-relaxed">
+          Todo o acervo original (textos, artes e código) é protegido. <span className="font-black underline">O plágio ou uso comercial são proibidos</span>. Uso educativo é livre com citação. Litígios infundados configuram má-fé.
         </p>
       </div>
 
       {/* Pilar 4: LGPD */}
-      <div className="bg-white border-2 border-ink p-4 relative shadow-[4px_4px_0px_#39ff14] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_#39ff14] transition-all">
-        <div className="flex items-center gap-2 mb-2">
-          <span className="text-xl">🔒</span>
-          <h4 className="font-black text-xs uppercase tracking-wider text-ink">
+      <div className="bg-white border-2 border-ink p-3.5 relative shadow-[4px_4px_0px_#39ff14] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_#39ff14] transition-all">
+        <div className="flex items-center gap-2 mb-1.5">
+          <span className="text-lg">🔒</span>
+          <h4 className="font-black text-xs sm:text-sm uppercase tracking-wider text-ink">
             Privacidade & LGPD
           </h4>
         </div>
-        <p className="text-xs text-ink/80 leading-relaxed">
-          Respeitamos seus dados. Por padrão, seu progresso é salvo <strong>somente no seu próprio aparelho (localmente)</strong>. O envio de dados ao banco na nuvem só ocorre se você optar por criar um login para sincronização.
+        <p className="text-[11px] sm:text-xs text-ink font-bold leading-relaxed">
+          Respeitamos seus dados. Por padrão, seu progresso é salvo <span className="font-black underline">somente no seu próprio aparelho (localmente)</span>. O envio de dados ao banco na nuvem só ocorre se você optar por criar uma conta.
         </p>
       </div>
     </div>
 
-    <div className="bg-emerald-50 border-2 border-emerald-500 p-3.5 text-center text-xs text-emerald-950 font-bold">
+    <div className="bg-emerald-50 border-2 border-emerald-500 p-2.5 text-center text-[10px] sm:text-xs text-emerald-950 font-bold">
       💡 Se preferir ler os termos jurídicos completos ou a política de privacidade integral, basta clicar nas abas no topo deste painel a qualquer momento.
     </div>
   </div>
 );
+
 
 export const TermosContent: React.FC = () => (
   <div className="space-y-6 text-sm text-ink/90 leading-relaxed">
