@@ -12,7 +12,6 @@ import { FarmaciaPage } from './components/FarmaciaPage';
 import { AuthModal } from './components/AuthModal';
 import { HelpModal } from './components/HelpModal';
 import { LgpdModal, TermosModal } from './components/LegalModal';
-import { TermsGate } from './components/TermsGate';
 import { supabase } from './lib/supabase';
 import { 
   Map as MapIcon, 
@@ -3508,15 +3507,6 @@ export default function App() {
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isHelpOpen, setIsHelpOpen] = useState(false);
 
-  // ── Terms acceptance gate ──
-  const TERMS_KEY = 'pancs_terms_accepted_v1';
-  const [termsAccepted, setTermsAccepted] = useState<boolean>(() => {
-    try { return localStorage.getItem(TERMS_KEY) === 'true'; } catch { return false; }
-  });
-  const handleAcceptTerms = () => {
-    try { localStorage.setItem(TERMS_KEY, 'true'); } catch {}
-    setTermsAccepted(true);
-  };
 
   const [targetPancFilter, setTargetPancFilter] = useState<string | null>(null);
   const [selectedPancId, setSelectedPancId] = useState<string | null>(null);
@@ -3785,11 +3775,7 @@ export default function App() {
       ${dyslexicFont ? 'dyslexic-font-mode' : ''}
       min-h-screen flex flex-col transition-all duration-300
     `}>
-      {!termsAccepted ? (
-        <TermsGate onAccept={handleAcceptTerms} />
-      ) : (
-        <>
-          <a href="#main-content" className="skip-link font-bold focus:!top-0">Pular para o conteúdo principal</a>
+      <a href="#main-content" className="skip-link font-bold focus:!top-0">Pular para o conteúdo principal</a>
 
           {/* Offline Banner */}
           <AnimatePresence>
@@ -3889,8 +3875,6 @@ export default function App() {
               />
             )}
           </AnimatePresence>
-        </>
-      )}
       
       {/* Floating Accessibility Widget */}
       <div className="fixed bottom-6 right-6 z-[600] flex flex-col items-end gap-2">
@@ -3947,16 +3931,14 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        {termsAccepted && (
-          <button 
-            aria-label="Abrir guia de ajuda"
-            onClick={() => setIsHelpOpen(true)}
-            className="w-14 h-14 rounded-full border-4 border-ink bg-amber-400 text-ink flex items-center justify-center shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:scale-110 transition-transform cursor-pointer mb-1"
-            title="Guia de Ajuda & FAQs"
-          >
-            <HelpCircle size={28} />
-          </button>
-        )}
+        <button 
+          aria-label="Abrir guia de ajuda"
+          onClick={() => setIsHelpOpen(true)}
+          className="w-14 h-14 rounded-full border-4 border-ink bg-amber-400 text-ink flex items-center justify-center shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:scale-110 transition-transform cursor-pointer mb-1"
+          title="Guia de Ajuda & FAQs"
+        >
+          <HelpCircle size={28} />
+        </button>
 
         <button 
           aria-label={isA11yMenuOpen ? "Fechar menu de acessibilidade" : "Abrir menu de acessibilidade"}
